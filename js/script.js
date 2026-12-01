@@ -13,13 +13,20 @@
   const fmt1 = n => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   /* ---------- Panneau d'information ---------- */
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function fill(d) {
     const tag = d.type === 'Région' ? `Région · District ${d.district}` : d.type;
+    const P = (window.PRESIDENTS || {})[d.id];
+    const role = d.type === 'Région' ? 'Président du conseil régional' : 'Gouverneur du district';
+    const who = P && P.nom
+      ? esc(P.nom) + (P.statut === 'recoupe' ? ' <span class="muted">(élu en 2023, à confirmer)</span>' : '')
+      : '<span class="unverified">Non vérifié</span>';
     panel.innerHTML =
       `<h2>${d.nom}</h2><div class="tag">${tag}</div>` +
       `<p><strong>Population :</strong> ${fmt(d.population)} hab.</p>` +
       `<p><strong>Superficie :</strong> ${fmt(d.superficie)} km²</p>` +
       `<p><strong>Densité :</strong> ${fmt1(d.densite)} hab/km²</p>` +
+      `<p><strong>${role} :</strong> ${who}</p>` +
       `<div class="deps"><strong>Départements (${d.departements.length}) :</strong> ${d.departements.join(', ')}</div>` +
       (d.note ? `<div class="note">${d.note}</div>` : '') +
       `<div class="src">Source : RGPH 2021 (agrégation par région)</div>`;
@@ -105,6 +112,34 @@
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', () => { drag = null; svg.classList.remove('dragging'); });
+
+  /* ---------- Étape 1 : modes thématiques ---------- */
+  const PALETTE = ['#ffffb2', '#fed976', '#feb24c', '#fd8d3c', '#f03b20', '#bd0026'];
+  const MODES = {
+    densite: { titre: 'Densité (hab/km²)', cle: 'densite', bornes: [25, 50, 100, 150, 500],
+               fmtB: v => fmt(v) },
+    population: { titre: 'Population (RGPH 2021)', cle: 'population', bornes: [300000, 500000, 800000, 1200000, 2000000],
+                  fmtB: v => v >= 1e6 ? (v / 1e6).toLocaleString('fr-FR') + ' M' : fmt(v / 1000) + ' k' },
+  };
+  const classe = (v, bornes) => bornes.findIndex(b => v < b) === -1 ? bornes.length : bornes.findIndex(b => v < b);
+  const legend = document.getElementById('legend');
+  function setMode(m) {
+    const cfg = MODES[m];
+    svg.classList.toggle('choro', !!cfg);
+    svg.querySelectorAll('.region').forEach(g => {
+      if (cfg) g.style.setProperty('--c', PALETTE[classe(D[g.dataset.id][cfg.cle], cfg.bornes)]);
+      else g.style.removeProperty('--c');
+    });
+    if (!cfg) { legend.classList.add('hidden'); return; }
+    const b = cfg.bornes, lab = [`< ${cfg.fmtB(b[0])}`];
+    for (let i = 0; i < b.length - 1; i++) lab.push(`${cfg.fmtB(b[i])} – ${cfg.fmtB(b[i + 1])}`);
+    lab.push(`≥ ${cfg.fmtB(b[b.length - 1])}`);
+    legend.innerHTML = `<h3>${cfg.titre}</h3>` +
+      lab.map((t, i) => `<div class="row"><span class="sw" style="background:${PALETTE[i]}"></span>${t}</div>`).join('') +
+      `<div class="src">Densité = population ÷ superficie</div>`;
+    legend.classList.remove('hidden');
+  }
+  document.getElementById('mode').onchange = e => setMode(e.target.value);
 
   /* ---------- Barre d'outils ---------- */
   const mid = () => { const r = svg.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };

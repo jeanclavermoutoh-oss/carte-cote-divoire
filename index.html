@@ -13,6 +13,11 @@
             <button id="zoomIn" title="Zoom avant" aria-label="Zoom avant">+</button>
             <button id="zoomOut" title="Zoom arrière" aria-label="Zoom arrière">−</button>
             <button id="zoomReset" title="Réinitialiser" aria-label="Réinitialiser la vue">⟲</button>
+            <select id="mode" aria-label="Mode d'affichage">
+                <option value="base">Couleurs d'origine</option>
+                <option value="densite">Densité (hab/km²)</option>
+                <option value="population">Population</option>
+            </select>
             <label><input type="checkbox" id="toggleLabels" checked> Noms</label>
         </div>
 
@@ -90,10 +95,13 @@
 </g>
 </svg>
 
+        <div id="legend" class="legend hidden" aria-live="polite"></div>
+
         <aside class="info-panel hidden" id="infoPanel" aria-live="polite"></aside>
     </main>
 
     <script src="js/data.js"></script>
+    <script src="js/presidents.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
