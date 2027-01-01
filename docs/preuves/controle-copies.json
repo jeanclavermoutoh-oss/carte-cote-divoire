@@ -1,0 +1,72 @@
+{
+  "etape": "S0-E01",
+  "date_de_revue": "2026-12-12",
+  "decision": "D4 validée ; réalisation et diffusion non vérifiées.",
+  "controle": "A → B cohérent pour le cadrage. Contrôles sur copies, pas sur le poste du porteur.",
+  "perimetre": "Huit fichiers statiques, HTML ouverts par file: ; pas de SVG de travail ni GeoJSON, réseau coupé. Aucun code de la carte ou du jeu modifié.",
+  "origines": "Les noms sous references identifient les pièces utilisées. Les anciennes pièces ne sont pas jointes à nouveau. Les empreintes sont des SHA-256.",
+  "sha256_registre_avant_accord": "ed85b30decbd8ebc9e9531a87e57b8df0fea0e9531e585a7c7f89d9dca722277",
+  "sha256_references": {
+    "SOURCES-CARTO.md": "43604750107dff82bc25488ad7a20b150f044b8cb2ac849ff44b87cf7deadb20",
+    "Revue-S0-2026-12-12/S0-E01-A.md": "e6ec22c367d7133eca7185a495f69500639dc1870a0ccb7b5e1885c97c6e0f78",
+    "Revue-S0-2026-12-12/_MODELE-REVUE-A-G.md": "2d700a4b537d9861c9b3a2b63c3d3cee90e2abff8d986a8a9888cf4d83125b05",
+    "S0-E01-A-Complement-cartographie.md": "58645f1b88b795907a3b0d47dab0172faeba6ab42c2a2d809257c67b315cf93c",
+    "Preuve-D4-Wikimedia-2024-08-22.zip": "51c04445df29c43755c7d67d21b65148f0fcdb9813d69be7b08f11c44b51d5b0",
+    "uploads/S0-E01-hygiene-depot-et-provenance.md": "463d2771ce1d9a60a64fd12b3dc66e773669453bd888b95d41cb976b2dcab584",
+    "uploads/S0-E02-baseline-de-mesure.md": "ef047781d51c0ca7f9c58c3daeea79fe13640b16ea9488820a65d2175be072d6"
+  },
+  "sha256_front_reconstitue": {
+    "index.html": "048da4803ffa5cb1e84eabe3a2a73b594a756b0b7c2fc59a569947c455959e92",
+    "jeu.html": "f3e3d82c3f60f741319b171e7337daa3a7173545a51de1469d1aaf18d788000c",
+    "css/jeu.css": "02bdece4ee3fddb30138502cfe8173e041d3f71f295e61d094895e6df9838a05",
+    "css/style.css": "9a3d30de8353c24e797b635d2226b131973633df80618b8535b42cc55bcd0bf3",
+    "js/jeu.js": "0c200f47b1760582903b7c2eb52e7a2792577b393d818961da4ddad1cb55b5ed",
+    "js/script.js": "bc71379eb108ef68bed5507370b7858e17b1d1acfd9c8c947b61604815b1505d",
+    "js/data.js": "a15b694cdbd6d28666aa8d3af9acc6f0b88ca30f42c02c7dba2bd735cf981cc5",
+    "js/presidents.js": "8438bba18f2ea35350633929bd66cede8748109ca4cf0715108ba1587dd3be1d"
+  },
+  "sha256_paires_id_traces": "3782e25b446aada81f6ef841645d3c049ecaeb6d8ca3247a0a04f22999049fb1",
+  "essais_navigateur": {
+    "chromium": "153.0.8010.12",
+    "viewport_px": [
+      1200,
+      900
+    ],
+    "clics_puis_modes_carte": [
+      "Bélier",
+      "Bélier",
+      "Yamoussoukro",
+      "densite",
+      "population",
+      "base"
+    ],
+    "score_apres_premiere_reponse_juste": {
+      "regions": 2,
+      "districts": 2,
+      "qcm": 2
+    },
+    "domaine_de_police_bloque": [
+      "fonts.googleapis.com"
+    ],
+    "exceptions_js": [],
+    "abscisse_bord_droit_barre_carte_px_par_largeur_de_fenetre_css_px_avec_police_locale": {
+      "320": 366.1,
+      "360": 366.1,
+      "390": 366.1,
+      "1200": 366.1
+    }
+  },
+  "invariants_de_depart": {
+    "systeme": "Linux",
+    "node": "v20.20.2",
+    "resultat": "8/8",
+    "sortie": "tests-node-copie.txt"
+  },
+  "hors_perimetre": [
+    "Git réel et historique de publication",
+    "Exécution PowerShell Windows",
+    "Recette après changements",
+    "Baseline poids et temps S0-E02",
+    "Contrôle Node 22 et essai négatif S0-E03"
+  ]
+}

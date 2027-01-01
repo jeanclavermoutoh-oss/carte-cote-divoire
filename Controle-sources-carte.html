@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Vérifier les sources de la carte · ivoire-game</title>
+<style>
+:root{color-scheme:light;--ink:#142f2c;--pine:#075645;--muted:#536861;--outline:#d6e0da;--paper:#fff;--soft:#f4f7f4;--orange:#d35c1a;--leaf:#0e6955;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#f3f6f3}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{line-height:1.5}button,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{display:inline-flex;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:620;border-radius:9px;border:1px solid transparent;min-height:44px;line-height:1.25;padding:10px 15px;background:var(--paper);transition:background .15s,color .15s,border-color .15s}button:disabled{cursor:default}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ac520c;outline-offset:3px}svg{display:block;flex:none}.i{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}button[hidden],[hidden]{display:none!important}
+.wrap{max-width:1088px;margin:auto;padding-inline:32px}.bar{background:#fff;border-bottom:1px solid var(--outline)}.bar .wrap,.row,.between,.brand,.safe,.steps,.fine,.end,.eyebrow{display:flex;align-items:center}.bar .wrap,.between{justify-content:space-between;gap:14px}.bar .wrap{height:78px}.brand{font-size:20px;font-weight:730;letter-spacing:-.85px;gap:11px}.brand svg{width:36px;height:36px}.safe{color:var(--pine);gap:7px;font-size:13px;font-weight:610}.safe .i{width:17px;height:17px}.intro{padding:42px 0 27px}.eyebrow{color:var(--pine);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1.65px;gap:10px}.eyebrow:before{content:'';height:3px;width:22px;background:var(--orange);border-radius:2px}h1{font-size:clamp(29px,3.5vw,41px);letter-spacing:-1.65px;line-height:1.15;margin:10px 0 12px;font-weight:730}.intro p{letter-spacing:-.16px;color:var(--muted);font-size:16px}.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}.panel{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--outline);border-radius:18px;padding:25px 25px 19px;box-shadow:0 4px 9px #223d3204;min-width:0}.step{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;background:#e0eee7;color:#084d3f;font-size:14px;line-height:1;font-weight:700;border-radius:50%}.steps{gap:10px}h2{font-size:18px;line-height:1.3;letter-spacing:-.44px;font-weight:675}.counter{font-size:13px;font-weight:650;white-space:nowrap;color:var(--pine);font-variant-numeric:tabular-nums}.hint{font-size:14px;color:var(--muted);margin-top:10px}.files{margin-top:18px;display:grid;gap:11px;flex:1}.file{padding:14px 14px;border-radius:12px;border:1px solid var(--outline);background:#fff;align-content:center;min-width:0;display:grid;grid-template-columns:1fr}.file.over{border:1px dashed var(--leaf);background:#f1f9f5}.file .row{gap:12px;min-width:0}.badge{color:var(--pine);background:#e9f3ee;width:39px;height:42px;border-radius:9px;display:grid;place-items:center;flex:none}.badge .i{width:23px;height:23px;stroke-width:1.6}.file:nth-child(3) .badge{color:#9d4914;background:#fff0e2}.desc{flex:1;min-width:0}h3{font-size:15px;font-weight:675;letter-spacing:-.22px;overflow-wrap:anywhere}.state{color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick{border-color:#baccc1;color:var(--pine);padding-inline:13px;font-size:13px}.pick:hover:not(:disabled){border-color:#528475;background:#eff6f1}.pick:disabled{background:var(--soft);color:var(--muted)}.file.ready{background:#f6fbf8;border-color:#9ec7b4}.file.error{background:#fff9f5;border-color:#dfb495}.file.ready .state{color:var(--pine)}.file.error .state{color:#962e13;white-space:normal}.file .file-note{font-size:12px;line-height:1.45;margin:8px 0 0 51px;color:var(--pine)}.file .file-note:empty{display:none}.foot{margin-top:12px;min-height:42px}.foot .limit{color:var(--muted);font-size:12px}.clear{padding:8px 0;border:0;color:var(--pine);min-height:40px;background:none;font-size:13px}.clear:disabled{color:#63756e}.clear:hover:not(:disabled){text-decoration:underline}.clear .i{width:16px;height:16px}.summary{width:100%;min-height:205px;font:13px/1.55 ui-monospace,Consolas,monospace;border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap;resize:vertical;flex:1;border:1px solid var(--outline);background:#f6f9f6;padding:16px;margin:18px 0 14px;display:block;color:var(--ink)}.summary::placeholder{color:#60736c;font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:1}.copy{background:var(--pine);color:white;width:100%;min-height:47px}.copy:not(:disabled):hover{background:#043e32}.copy:disabled{background:#e4ebe7;color:#495f56}.fine{justify-content:center;text-align:center;gap:5px;font-size:12px;color:var(--muted);padding:10px 0 0;min-height:28px;line-height:1.4}.fine.ok{color:var(--pine);font-weight:600}.fine.error{color:#942f00}.end{justify-content:space-between;flex-wrap:wrap;gap:12px;margin:22px 0 36px;align-items:flex-start;font-size:13px;color:var(--muted)}.end>span{font-size:12px;padding-top:9px;white-space:nowrap}.end details{max-width:770px;flex:1;min-width:min(250px,100%)}summary{font-size:14px;color:var(--pine);font-weight:620;list-style:none;display:inline-flex;align-items:center;gap:8px;padding-block:7px}summary::-webkit-details-marker{display:none}summary .i{width:16px;height:16px}details[open] summary .i{transform:rotate(90deg)}details p{margin:7px 0 10px 24px;max-width:82ch}code{font-size:.95em;overflow-wrap:anywhere}.warn{padding:14px;color:#822c0c;border:1px solid #edbd9b;border-radius:10px;background:#fff6ee;margin-bottom:20px;font-size:14px}
+@media(max-width:920px){.wrap{padding-inline:24px}.cols{gap:15px}.panel{padding:20px 18px 14px}.file{padding:12px 10px}.file .row{gap:10px}.file .file-note{margin-left:49px}.step{min-width:26px;min-height:26px}.pick{padding-inline:10px}.intro{padding-top:32px}.badge{width:36px}.steps{gap:8px}h2{font-size:17px}.between{gap:7px}}
+@media(max-width:760px){.wrap{max-width:590px;padding-inline:18px}.bar .wrap{height:64px}.intro{padding:26px 0 20px}.intro p{font-size:15px}.cols{grid-template-columns:minmax(0,1fr)}.summary{min-height:188px}.panel{padding:20px 17px 14px}.brand{font-size:18px;gap:7px}.brand svg{width:31px;height:31px}.safe{font-size:12px}.end{gap:1px}.end>span{width:100%;padding-left:24px}.file .file-note{margin-left:46px}.hint{margin-top:9px}.files{margin-top:13px;gap:9px}.foot{margin-top:5px}.summary{margin-top:12px}.file .badge{width:35px;height:39px}.step{min-width:25px;min-height:25px}h1{letter-spacing:-1px}.pick{min-height:44px}}
+@media(max-width:390px){.wrap{padding-inline:13px}.file .badge{display:none}.file .file-note{margin-left:0}.panel{padding-inline:13px}.safe{gap:4px}.bar .wrap{gap:4px}.brand{font-size:17px}h3{font-size:14px}.pick{font-size:12px}.end details{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="tag-map" viewBox="0 0 24 24"><path d="m9 4-7 3v14l7-3 6 3 7-3V9M9 4v14m0-14 3 1M15 14v7"/><path d="M21 6c0 2.3-3.5 5.5-3.5 5.5S14 8.3 14 6a3.5 3.5 0 0 1 7 0Z"/><circle cx="17.5" cy="6" r=".5"/></symbol><symbol id="bare-map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></symbol><symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.5"/></symbol></svg>
+<header class="bar"><div class="wrap"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#075645"/><path d="m7 12 9-3v22l-9 3z" fill="#ff944f"/><path d="m16 9 10 4v21l-10-3z" fill="#fff"/><path d="m26 13 9-4v22l-9 3z" fill="#71d4ab"/><circle cx="21" cy="20" r="3.4" fill="#075645"/></svg>ivoire-game</div><div class="safe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Lecture locale</div></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">Sources cartographiques</div><h1>Vérifier mes fichiers</h1><p>Les originaux restent sur cet appareil. Rien n’est envoyé et aucun fichier n’est modifié.</p></section>
+<noscript><p class="warn">JavaScript doit être activé dans le navigateur pour calculer les empreintes localement.</p></noscript>
+<p class="warn" role="alert" id="unsupported" hidden>Le calcul SHA-256 est indisponible dans cet aperçu. Télécharger cette page HTML, puis l’ouvrir directement dans Edge ou Chrome.</p>
+<div class="cols">
+<section class="panel" aria-labelledby="fileTitle">
+<div class="between"><div class="steps"><span class="step">1</span><h2 id="fileTitle">Choisir les fichiers</h2></div><span class="counter" id="counter" aria-live="polite">0 / 3</span></div>
+<p class="hint">Un par un, dans les cases correspondantes.</p>
+<div class="files">
+<div class="file" data-type="svg"><div class="row"><div class="badge"><svg class="i" aria-hidden="true"><use href="#tag-map"/></svg></div><div class="desc"><h3>SVG avec noms</h3><p class="state" id="info0">…with_Names_(FR).svg</p></div><button type="button" class="pick" aria-label="Choisir le SVG avec noms" aria-describedby="info0">Choisir</button><input type="file" hidden accept=".svg,image/svg+xml" aria-label="SVG avec noms"></div><p class="file-note"></p></div>
+<div class="file" data-type="svg"><div class="row"><div class="badge"><svg class="i" aria-hidden="true"><use href="#bare-map"/></svg></div><div class="desc"><h3>SVG sans noms</h3><p class="state" id="info1">…without_Names_(FR).svg</p></div><button type="button" class="pick" aria-label="Choisir le SVG sans noms" aria-describedby="info1">Choisir</button><input type="file" hidden accept=".svg,image/svg+xml" aria-label="SVG sans noms"></div><p class="file-note"></p></div>
+<div class="file" data-type="geo"><div class="row"><div class="badge"><svg class="i" aria-hidden="true"><use href="#layers"/></svg></div><div class="desc"><h3>regions.geojson</h3><p class="state" id="info2">Données géographiques</p></div><button type="button" class="pick" aria-label="Choisir regions.geojson" aria-describedby="info2">Choisir</button><input type="file" hidden accept=".geojson,.json,application/geo+json,application/json" aria-label="Données GeoJSON"></div><p class="file-note"></p></div>
+</div>
+<div class="between foot"><span class="limit">64 Mio max. par fichier</span><button type="button" id="clear" class="clear" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Tout effacer</button></div>
+</section>
+<section class="panel" aria-labelledby="summaryTitle"><div class="steps"><span class="step">2</span><h2 id="summaryTitle">Copier le résumé</h2></div><p class="hint">Relire le texte et le coller dans la conversation. Un seul fichier suffit pour commencer.</p>
+<textarea id="summary" class="summary" aria-label="Résumé à copier" spellcheck="false" readonly placeholder="Les empreintes SHA-256 et les indices de provenance s’afficheront ici après la sélection."></textarea>
+<button class="copy" id="copy" type="button" disabled><svg class="i" aria-hidden="true"><use href="#ico-copy"/></svg>Copier le résumé</button><p class="fine" id="feedback" role="status">Sans chemins locaux ni coordonnées géographiques.</p></section>
+</div>
+<div class="end"><details><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>Que vérifie cet outil ?</summary>
+<p><strong>Identité du fichier.</strong> Une empreinte SHA-256 est calculée sur les octets de chaque original. Elle est comparée, pour les SVG, à celle de la carte publique avec noms retenue comme piste dans la revue du 12/12/2026. Une autre version ou une simple édition peut changer cette empreinte.</p>
+<p><strong>Référence avec noms :</strong> <code>f15f14a1321cabbb7aa000c79bad18bf508d331daa1b07147c014702fc8539ab</code></p>
+<p><strong>Indices SVG.</strong> Le texte est lu sans exécuter ni afficher le SVG. L’outil compare les commandes des tracés à celles des 34 contours des pages HTML et du calque régional public. Les séparateurs et l’écriture des nombres sont normalisés. Deux formes visuellement identiques peuvent avoir des commandes différentes, par exemple après une translation ou une réécriture des courbes.</p>
+<p><strong>GeoJSON.</strong> Seuls la structure générale, le nombre d’éléments et les types de géométrie sont résumés. Les contenus des propriétés et les coordonnées ne sont pas copiés. Pour les fichiers de plus de 16 Mio, seule l’empreinte est calculée.</p>
+<p><strong>Limite.</strong> Ces constats ne prouvent ni la provenance historique ni le droit de publication. Les liens d’origine et l’historique des modifications restent utiles. Ce document n’effectue aucune requête réseau et ne conserve rien après fermeture.</p>
+</details><span>S0-E01 &nbsp;·&nbsp; D4 &nbsp;·&nbsp; Aide à la collecte</span></div>
+</main>
+<script>
+'use strict';
+const PUB='f15f14a1321cabbb7aa000c79bad18bf508d331daa1b07147c014702fc8539ab';
+const prints={"site":["bbcb9e6fd0d7a3087b85797477283979f4136dd6456700d6e74293cd70819e54","43ea7fc9f9ae083e0978e94e0ddb091a05cd28a98817e88829b6d102393497c8","486c9aa0603a8259ed8a7c996a19876b0254e78855bd432706697cdabff9028a","953d043cc0d1df8c9e14631d997183b84428c59cfc4ebc476962f3d31defe1e3","7b194a2c0ab34fdebefd316afeb2a7db3bdd959dfcbc6308e8fb2a3257d82465","959d107139ddc960483f94d98cbfb5bea2aabb0aba5b1fc421b21cbeb2da0034","a021b4273c9d0f03f79b68efe6e9f08f2086ef9981a796e4b9d3745cf64fbd21","0df28a03814f45f9a2fb26db95a99c59d701b279096d6fb27faed268fbb493c3","bbea5f2a44aca28b62c0b13ef1e3aa3dd2bafeb6ffb9a6477b95ea0dc8e99abb","15e7645748ad73fc9ad77b9dd1180a175391075031db199b27812a9bf2f97953","888f49a25798556f1481491513b9ecb7d45c4e72d7d1c7bf4c0826fff01564df","964bb0a46636fec272baf1326b023e5083038298381b0fb4f49680897058027f","6976e0700a884e644ef8b33abe34311cdc876aa01d0b024cb7311f014ba25ce1","f51a9ff5c8e2b7177fe7e84547d6b1f98d3bf0218bc3e0244eb3b38650ccd0f9","528714411cc793c9ac19ed2020d392f8fa1466c77c7f80f15c282b5e1f14ebf8","1e682d8b7fd101a5a395e00ff37ca42509efcba080f6782b88bc08398c218a5d","f8b96af7554994c353c24aabe5169efb9af5e2e0b66cdb8dc8bec1344e8d3ed1","9a024190686b0138d012c00a6a196d2d44e76cded83f6c1067ea0f89b3aa9633","0fcf4b41c76a3553340bf9ec3a7d67a76a4c8f647b28c11cbbea23ad8c4905e3","e70ebaded92c45eeea90ddc69a1069538e4a08c634508aec03a98964dbc421bb","53a9972512145be0e2d9142e2eb5cad2c76b25e5de9ce31903fe1e82c4089184","4f1c59cdabcdd1c7f68c769e87f672334aad09e68605a4d773cf1f87776d3214","c649d098d7aee2afd5e8778eee12732c40755885bc4678f4fbb9ad7addc81f68","82892a9e8241b6e44241059a3ac428c2e2f02356f92376b2d10ab6bf9c15e52a","59679b5675ef7d74002835fd2daa473bf07f797977798a1f636d61e5c576d2c8","3504f27d5fafdd0a556d72d0ebd8643a798bd7725b66df2c695ba2005ce15715","beec9e8a2e9eebe629b7f50e22f0740cf05b1719d96a7e31f487ce2a06965df7","1d3888f74bcbc4a4ecf0dff18b5df6494509f8a6dc04039bd542799c5ebc8c1b","70bf7e3ccee16bd79f38b18d2ce4b5f20138558eee35f4ebf03188bf11d10e92","a285a17b1851a530d2a7d0a030ea53b3c8a5bb71c61af6e5d49efa4390cf6f9a","18c573ba1ff7fabf3836c86faa48d1314edb24433e6b690d6940baab06fdaa55","c40a3a22cf062f09a43daf7bd38107dca1ce40b7de5944b2eec4f097e168bcb4","ecbeb421532640cf99dc670552367e4505df6deaac51132b5f3a996132fc3903","6c0b2d7a0bd8489dc7be4c256df3f64de05cb90e0db071a37b318476ccb42a0a"],"ref":["e3e5c2f0d8e5dcf06f41430baca0262ab3a2dc065d22304c64cf4d0889ea1649","e6161522ad126aa4eb6723dc5154a110ceb954ea938a27de09ecceff2a200f28","f15389f754b14e61d914459a72c343d472911275fa9496016865b4dab360a56a","280d23a2b060bd85e5bf92d3a83501edd784240224142609cb453c558c9084f3","3fca011cfa9791a05c45b75da20f39e9c18faec8616e567d6bceaad8b5b395ff","629f028cb86b3f71fc56165fbda63979df674d48b5172a3546fe2791ab960983","33e3536f7288d7188211db4c29ccaf8c3fa154cdd775171acf91476741557dc2","d3f0ce00577e75c9baa0d7c53c05292127825514f9186b1eb116c0d526737023","3419ef1a4bb2d5ba08211309c14a90cc53523dc4fef0abb5aa8679e6dab33367","e69ac996d3c1fc9e32482328f926c3a1900bd195818098bb8af171cdbdfe31f7","24d8c7ae7bb3d3e22862e3d9d1682ab407749febba50e15b711a51c1ccd90bec","e873f3cdf3fdef64c3dc57bbb49960fae3548e6844113b09a698aa0e7c879e52","9849f0100ae3b83ab9bb1b452a1ea001a8b078fe39e794939e3b38205139e4e5","ff94dc6277593883731ee3642e4ee2c6dee02c780988ffe050a8bd962ac43a9d","38594fc0686e5950fa060501a5e073ae5316c7e14f8cc21d944fc5c02651849b","91a7621f7d957d357f69453b87ef56b8f6e9521f6459bc868626c8d5d015917e","12a74a6660a723c834460ea2133c87718076dddd54f43472af68f5a1fc76d452","1dd53f938bae0e5a9c8ad761e520db70d8203b858a701e6198f93eec7a3cdf72","fd6da4a967ca4acf6694aabd76e6a42098b199f117583af2c84a8a4da9bd992d","0888504f597b0fb315e0ac984ba66657c413db8d68f93c2c0ddc53613e451c0f","ef521cdabc4c718556b24268764e1dd4e9d89f4c6590ec8e5b32e32a8e9634ec","13775a517a375d8c1b54666932dc58be6b375b69dc57cd9f8cb2237e4cb02aaa","5b48513d761ec70266aaed20cf7e42c929b8ed10ab531f3f517e9be22325acbd","8745b69616895e0020fe6f23ab51f5205a92ef71b42cf9fb8e0689ae19d3477c","ebe6455f71083b53959b68638966e582a1c91c8892ce8a5933874a826039b3a5","4b41188a913378ae258d63263698ed31136629e95c91b9fd176336f84e521b87","d91b6e6acd57fed1fac373cb53260cbaa2b9e9d71e59ceb2dbdd5d703fb3d472","af5d302bec392e7b96092bfa623789da880c97868d1c65840710d52696592ca7","0ed2c5b0cf36cd8730d1e0d18f723dd104421cdee48c03ae719a895b19ba204e","f948e0c213fc4c72d2a4c9bd931d4e2f132ebcfc0a6d32bd27d232a72206e2d3","ad668302198df59baeca92d5a818b4df30ed2b5050bd38f900066f5f66a2ec31","7c0ddb13c9c272396d64adfd6729228daa9231a46e6bcd7876b6b1c4c5541a71","7ae042a3b68a51602fbce7e0057ef91b1fff50c2dd5132a73d4cbbcf44b0e6bd","c66d72265dc5c668d8a93ebdb943ba3c2b7ecb76c1f448c1d576b6666c002a19"]};
+const site=new Set(prints.site),ref=new Set(prints.ref);
+const $=s=>document.querySelector(s), report=$('#summary'), copy=$('#copy'), reset=$('#clear'), feedback=$('#feedback');
+const defaultFeedback=feedback.textContent;
+const cards=Array.from(document.querySelectorAll('.file'),(el,id)=>({el,id,label:el.querySelector('h3').textContent,info:el.querySelector('.state'),note:el.querySelector('.file-note'),initial:el.querySelector('.state').textContent,choose:el.querySelector('.pick'),input:el.querySelector('input'),round:0,status:'empty',result:null}));
+const supported=!!(globalThis.crypto?.subtle && globalThis.TextDecoder && globalThis.TextEncoder && globalThis.Blob?.prototype?.arrayBuffer);
+const sha=async raw=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+const fmt=n=>n.toLocaleString('fr-FR');
+function message(value,kind=''){feedback.textContent=value;feedback.className='fine '+kind;}
+function refresh(){
+ const ready=cards.filter(c=>c.status==='ready');
+ $('#counter').textContent=ready.length+' / 3';
+ report.value=ready.length ? 'S0-E01 / D4 — Contrôle local\n\n'+ready.map(c=>c.result).join('\n\n'):'';
+ copy.disabled=!ready.length||cards.some(c=>c.status==='busy');reset.disabled=cards.every(c=>c.status==='empty');
+ if(cards[0].status==='ready' && cards[1].status==='ready' && cards[0].hash===cards[1].hash){message('Les deux SVG sont identiques. Vérifier la sélection.','error');}
+ else message(defaultFeedback);
+}
+function show(c,state,text,note=''){
+ c.status=state;c.el.className='file '+state;c.info.textContent=text;c.info.title=text;c.note.textContent=note;
+ c.choose.textContent=state==='ready'?'Changer':'Choisir';c.choose.disabled=!supported||state==='busy';refresh();
+}
+function words(s){
+ const hits=[];
+ if(/\bjfblanc\b/i.test(s))hits.push('Jfblanc');
+ if(/(?:commons|upload)\.wikimedia\.org/i.test(s))hits.push('Wikimedia');
+ if(/\banstat\b/i.test(s))hits.push('ANStat');
+ if(/\b(?:creativecommons\.org\/licenses|cc:license|licen[cs]e|copyright|attribution)\b/i.test(s))hits.push('mention de droits');
+ if(/["'](?:source|sources|provenance)["']\s*:/i.test(s))hits.push('clé de source');
+ return hits.length?'Indices textuels : '+hits.join(', ')+'.':'Aucun des mots-clés de provenance recherchés.';
+}
+async function svgInfo(s,hash){
+ // Lecture de chaînes uniquement : ni rendu du contenu choisi ni ajout de nœud SVG.
+ if(!/<(?:[\w.-]+:)?svg(?=[\s/>])/i.test(s))throw new Error('SVG');
+ const result=['Identique au SVG public avec noms : '+(hash===PUB?'oui.':'non.')];
+ const encoder=new TextEncoder(), matched=new Set(),matchedRef=new Set();let n=0, incomplete=false;
+ const tokenPattern=/[a-zA-Z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g;
+ for(const [tag] of s.matchAll(/<(?:[\w.-]+:)?path(?=[\s/>])[^<>]*>/gi)){
+  n++;
+  if(n>5000){incomplete=true;break;}
+  const attr=tag.match(/\sd\s*=\s*(["'])([^"']*)\1/);
+  if(!attr||attr[2].length<2000)continue;
+  if(attr[2].length>256000){incomplete=true;continue;}
+  const tokens=attr[2].match(tokenPattern);if(!tokens)continue;
+  const command=tokens.map(t=>/[a-zA-Z]/.test(t[0])?t:String(Number(t))).join(' ');
+  const k=await sha(encoder.encode(command));if(site.has(k))matched.add(k);if(ref.has(k))matchedRef.add(k);
+ }
+ result.push('Commandes de tracé identiques : pages '+matched.size+'/34 ; calque public '+matchedRef.size+'/34'+(incomplete?' (lecture partielle).':'.'));
+ result.push(words(s));
+ return {lines:result,note:hash===PUB?'Identique à la référence publique avec noms.':matched.size===34?'Les 34 tracés des pages ont été retrouvés.':matchedRef.size===34?'Les 34 tracés du calque public ont été retrouvés.':'Empreinte calculée.'};
+}
+function geoInfo(s){
+ const obj=JSON.parse(s);
+ const allowed=new Set(['Point','MultiPoint','LineString','MultiLineString','Polygon','MultiPolygon','GeometryCollection']);
+ const types=new Map();let head='';
+ function observe(o){const name=allowed.has(o?.type)?o.type:o==null?'sans géométrie':'autre';types.set(name,1+(types.get(name)||0));}
+ if(obj?.type==='FeatureCollection'&&Array.isArray(obj.features)){
+  head='FeatureCollection : '+fmt(obj.features.length)+' élément'+(obj.features.length===1?'':'s');for(const f of obj.features)observe(f?.geometry);
+ }else if(obj?.type==='Feature'){head='Une entité GeoJSON';observe(obj.geometry);}
+ else if(allowed.has(obj?.type)){head='Une géométrie GeoJSON';observe(obj);}
+ else{head='JSON lisible ; structure GeoJSON non reconnue';}
+ const lines=[head+'.'];if(types.size)lines.push('Types : '+[...types.entries()].map(([t,n])=>t+' × '+fmt(n)).join(', ')+'.');lines.push(words(s));
+ return {lines,note:head+'.'};
+}
+async function load(c,file){
+ if(!file||!supported)return;
+ const r=++c.round;c.result=null;c.hash=null;
+ const isSVG=c.el.dataset.type==='svg';
+ if(!(isSVG?/\.svg$/i:/\.(geojson|json)$/i).test(file.name))return show(c,'error',isSVG?'Choisir un fichier .svg.':'Choisir un fichier .geojson ou .json.');
+ if(file.size===0||file.size>64*1024*1024)return show(c,'error',file.size?'Fichier trop volumineux (64 Mio maximum).':'Fichier vide.');
+ show(c,'busy','Lecture en cours…');
+ try{
+  const bytes=await file.arrayBuffer();const hash=await sha(bytes);if(c.round!==r)return;
+  let info={lines:['Empreinte seule (plus de 16 Mio).'],note:'Empreinte calculée, structure non analysée.'};
+  if(bytes.byteLength<=16*1024*1024){
+   const text=new TextDecoder('utf-8').decode(bytes);
+   try {info=isSVG?await svgInfo(text,hash):geoInfo(text);}
+   catch {info={lines:[isSVG?'Format SVG non reconnu.':'JSON non reconnu.'],note:'Empreinte calculée. Vérifier le format.'};}
+  }
+  if(c.round!==r)return;c.hash=hash;
+  c.result=[c.label+' · '+fmt(file.size)+' octets','SHA-256 : '+hash,...info.lines].join('\n');
+  show(c,'ready',file.name,info.note);
+ }catch {if(c.round===r)show(c,'error','Lecture impossible. Choisir une copie locale.');}
+}
+for(const c of cards){
+ c.choose.addEventListener('click',()=>c.input.click());
+ c.input.addEventListener('change',()=>{const file=c.input.files[0];c.input.value='';load(c,file);});
+ c.el.addEventListener('dragover',e=>{e.preventDefault();c.el.classList.add('over');});
+ c.el.addEventListener('dragleave',e=>{if(!c.el.contains(e.relatedTarget))c.el.classList.remove('over');});
+ c.el.addEventListener('drop',e=>{e.preventDefault();c.el.classList.remove('over');if(e.dataTransfer.files.length===1)load(c,e.dataTransfer.files[0]);else message('Déposer un seul fichier dans sa case.','error');});
+}
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+reset.addEventListener('click',()=>{for(const c of cards){c.round++;c.hash=null;c.result=null;c.input.value='';show(c,'empty',c.initial);}cards[0].choose.focus();});
+copy.addEventListener('click',async()=>{
+ if(!report.value)return;
+ const text=report.value;
+ try{await navigator.clipboard.writeText(text);if(report.value===text)message('Résumé copié. Le coller dans la conversation.','ok');}
+ catch{if(report.value!==text)return;report.focus();report.select();let done=false;try{done=document.execCommand('copy');}catch{}message(done?'Résumé copié. Le coller dans la conversation.':'Texte sélectionné. Utiliser Ctrl+C ou la commande Copier.','ok');}
+});
+if(!supported){$('#unsupported').hidden=false;cards.forEach(c=>c.choose.disabled=true);}
+refresh();
+</script>
+</body>
+</html>

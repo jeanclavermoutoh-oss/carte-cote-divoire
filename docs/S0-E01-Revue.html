@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light"><title>ivoire-game · S0-E01 · Architecture des crédits</title>
+<style>
+:root{--fg:#162f2c;--green:#12634d;--deep:#103d35;--mid:#516661;--line:#d8e1dc;--light:#f5f7f2;--warm:#ff9c51;--rust:#963e13;--sand:#fff0e3;--mint:#dbefe4;--paper:#fff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--fg);background:var(--light);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.17em}a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible,button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid #db701d;outline-offset:4px;border-radius:6px}svg{flex:none;display:block}button{font:inherit;cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.18;letter-spacing:-.032em;text-wrap:balance}h2{font-size:clamp(21px,2.65vw,27px)}h3{font-size:19px}.wrap{width:min(1080px,calc(100% - 88px));margin:auto}.flex{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mini{height:16px;width:16px}.eyebrow,.mono,.num{font-family:var(--mono)}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;line-height:1.6}.top{background:#fff;border-bottom:1px solid var(--line)}.top>.flex{height:70px}.brand{letter-spacing:-.045em;font-size:23px;font-weight:760;gap:10px}.logo{width:35px;height:35px}.tmeta{color:var(--mid);font-size:14px;gap:14px}.sep{background:#d5dfda;width:1px;height:20px}.mono{font-weight:650;letter-spacing:.02em;font-size:13px}.hero{padding:38px 0 26px}.eyebrow{color:var(--green)}h1{font-size:clamp(33px,4.6vw,53px);letter-spacing:-.05em;line-height:1.07;margin:9px 0 14px}.intro{color:var(--mid);font-size:clamp(16px,2.05vw,18px);max-width:780px;line-height:1.52}.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.3;border-radius:20px;background:var(--mint);color:#135440;padding:7px 13px;white-space:nowrap}.pill.wait{background:var(--sand);color:#8d3b12}.phase{display:flex;align-items:center;gap:16px;padding-top:22px;flex-wrap:wrap}.phase-item{display:inline-flex;gap:8px;font-weight:650;font-size:14px;align-items:center;white-space:nowrap}.pc{display:grid;place-items:center;border-radius:50%;background:var(--mint);width:25px;height:25px;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--green)}.phase-item.on .pc{color:#fff;background:var(--green)}.phase-item.off,.phase .arrow{color:#637671}.phase-item.off .pc{background:transparent;border:1px solid #afc2ba;color:#5a6e69}.phase .arrow{font-size:18px}.gate{border-left:1px solid #bfcac4;padding-left:18px;font-size:14px;color:var(--mid)}
+.next{border-radius:18px;background:var(--deep);color:#fff;overflow:hidden;box-shadow:0 5px 11px #123a2d0d;scroll-margin:20px}.nexttop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:26px 30px}.next h2{margin:5px 0 9px;color:white}.next .eyebrow{color:#a0ddc0}.next p{color:#d7ece6;font-size:15px;max-width:670px}.primary,.copy{display:inline-flex;gap:10px;align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1.35;padding:14px 18px;border:0;border-radius:10px;min-height:48px;text-align:center;text-decoration:none}.primary{background:var(--warm);color:#292214}.primary:hover{background:#ffb47c}.copy{color:#fff;background:var(--green)}.copy:hover{background:#0b4937}.lightrow{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:9px;font-size:12px;color:#c5e3d7}.lightrow .ic{width:15px;height:15px}.audit{color:var(--fg);background:#fff;padding:25px 30px;border:1px solid var(--line);border-radius:0 0 18px 18px}.audit p{color:var(--mid);margin:8px 0 12px;max-width:880px}.audit[hidden]{display:none}.audit ol{margin:6px 0 10px;padding-left:20px}.audit li{padding-left:3px;margin:9px 0}.audit h3{font-size:20px}.audit .term{background:#122724;color:#e9f7ef;border-radius:12px;overflow:hidden;margin-top:17px}.termbar{padding:14px 17px;color:#b8dccd;border-bottom:1px solid #36504a;font-size:13px}.copy{font-size:14px;min-height:40px;padding:10px 15px;color:#fff;background:#146951;border:1px solid #67ac92}.audit textarea{display:block;resize:vertical;min-height:210px;width:100%;height:322px;font-size:13px;line-height:1.62;background:none;color:inherit;cursor:text;border:0;white-space:pre;overflow:auto;font-family:var(--mono);padding:14px 17px;border-radius:0 0 9px 9px}.audit textarea:focus-visible{outline-offset:-3px}.termbar .mono{font-size:13px}.audit .note{font-size:13px;margin:12px 0 0}.audit #status{font-size:14px;color:var(--green);font-weight:650;min-height:1.6em;margin:8px 0}.audit .how{background:#edf6ef;color:var(--fg);max-width:none;font-size:15px;border-radius:10px;padding:14px 16px}code{font-family:var(--mono);font-size:.91em;background:#eff2ee;border-radius:4px;padding:.09em .32em;overflow-wrap:anywhere;white-space:normal}.how code{background:#fff}.section{margin-top:34px}.heading{margin-bottom:15px;gap:10px;flex-wrap:wrap}.heading h2{font-size:25px}.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.area{border-radius:15px;padding:21px 22px 22px;background:#fff;border:1px solid var(--line)}.iconbox{width:43px;height:43px;border-radius:12px;background:var(--mint);color:#12533e;display:grid;place-items:center}.iconbox .ic{width:24px;height:24px}.private .iconbox{background:var(--sand);color:var(--rust)}.layers .iconbox{color:#27596e;background:#e2eff4}.area .number{font:12px var(--mono);color:#617570}.area h3{font-size:20px;margin:17px 0 8px}.area p{font-size:15px;line-height:1.5;color:var(--mid)}.area strong{font-weight:650;color:var(--fg)}.signal{background:#e8eeea;margin-top:14px;border-radius:12px;padding:15px 19px;display:flex;align-items:flex-start;gap:13px;color:#38514b;font-size:14px;line-height:1.56}.signal .ic{margin-top:2px;color:var(--green)}.signal strong{color:var(--fg)}.fold{background:#fff;border:1px solid var(--line);border-radius:14px;scroll-margin:18px}.fold+.fold{margin-top:10px}summary::-webkit-details-marker{display:none}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:18px 23px}.fold[open]>summary{border-bottom:1px solid var(--line)}summary:hover .fcap{color:var(--green)}.num{min-width:42px;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:#eff4f0;color:#27594b;font-size:16px}.fcap{flex:1;font-weight:680;font-size:17px;letter-spacing:-.018em}.fcap small{display:block;font-size:14px;font-weight:400;color:var(--mid);letter-spacing:0;line-height:1.5;margin-top:1px}.plus{width:19px;height:19px;position:relative;display:block;flex:none}.plus:before,.plus:after{content:'';height:2px;width:16px;background:#42655c;position:absolute;top:9px;left:2px;border-radius:5px}.plus:after{transform:rotate(90deg)}[open]>summary .plus:after{display:none}.long{padding:26px 30px;line-height:1.64;font-size:15.5px;overflow-wrap:anywhere;color:#2c4540}.long p,.long ul,.long ol,.long blockquote,.long pre,.long .tablewrap{margin:0 0 16px}.long li+li{margin-top:8px}.long ul,.long ol{padding-left:22px}.long h2{margin:28px 0 13px;font-size:22px;color:var(--fg)}.long h2:first-child,.long h3:first-child{margin-top:0}.long h3{margin:22px 0 9px;font-size:18px}.long strong{color:#153931}.long blockquote{border-left:4px solid var(--green);padding:13px 18px;background:#eef6f0;border-radius:0 8px 8px 0}.long blockquote p{margin:0}.long pre{font:13px/1.6 var(--mono);background:#eff4f0;padding:12px;overflow:auto;border-radius:10px}.long pre code{font-size:inherit;white-space:pre;background:none;padding:0}.tablewrap{overflow-x:auto;border-radius:9px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:585px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.52}th{background:#edf3ef;color:#1f453a;font-weight:700}tbody tr:last-child td{border:0}td:first-child{min-width:113px;font-weight:540}.long p:last-child{margin-bottom:0}footer{border-top:1px solid #d2ddd6;padding:19px 0 36px;margin-top:33px;font-size:13px;color:var(--mid)}footer>.flex{flex-wrap:wrap}.bt{text-decoration:none;font-weight:700}.hidden{display:none}
+@media(max-width:850px){.wrap{width:calc(100% - 52px)}.areas{gap:11px}.area{padding:18px}.nexttop{padding:24px;gap:20px}.nexttop h2{font-size:23px}.primary{font-size:14px}.gate{padding-left:14px}.phase{gap:12px}.area h3{font-size:18px}.area p{font-size:14px}}
+@media(max-width:720px){.hero{padding:26px 0 22px}.top>.flex{height:62px}.wrap{width:calc(100% - 36px)}.brand{font-size:20px}.logo{height:31px;width:31px}.nexttop{display:block;padding:22px}.nexttop .action{margin-top:18px}.primary{min-height:46px;width:100%;font-size:15px}.areas{grid-template-columns:1fr}.area{padding:17px 18px 17px 74px;position:relative;min-height:90px}.area .number{display:none}.iconbox{position:absolute;top:19px;left:17px}.area h3{margin:2px 0 7px}.section{margin-top:25px}.heading h2{font-size:22px}.heading{align-items:flex-start;gap:9px}.audit{padding:20px}.long{padding:18px}.tmeta .date,.top .sep,.gate{display:none}summary{padding:15px;gap:12px}.num{min-width:36px;width:36px;height:36px}.fcap{font-size:16px}.fcap small{font-size:13px}.long{font-size:15px}.long h2{font-size:20px}.phase-item{font-size:13px;gap:6px}.phase{gap:8px;padding-top:18px}.phase .pc{height:23px;width:23px}.signal{padding:13px 14px;gap:10px}.termbar{padding:10px;flex-wrap:wrap}.termbar .mono{font-size:12px}.termbar .copy{margin-left:auto}.pill{font-size:12px;padding:6px 11px}}@media(max-width:435px){.phase .arrow{display:none}.phase{gap:7px 10px}.phase .off{display:none}.tmeta{gap:8px}.intro{font-size:16px}.area{padding-left:63px}.area .iconbox{width:36px;height:36px;left:14px}.nexttop,.audit{padding:18px}.top .mono{font-size:12px}.long{padding:15px}.fcap small{font-size:12.8px}.termbar .mono{display:none}.termbar .copy{width:100%}.phase .gate{display:block;font-size:13px;line-height:1.2;padding-left:10px}.long pre{font-size:12px}.eyebrow{font-size:11px}}@media(max-width:365px){.phase .gate{display:none}.brand{font-size:18px}.hero h1{font-size:31px}.num{height:30px;width:30px;min-width:30px}.nexttop h2{font-size:21px}.nexttop p{font-size:14px}.primary{padding:12px}.area{padding:14px 12px 14px 58px}.area .iconbox{left:12px;top:15px}.signal{font-size:13.5px}.audit .how{padding:12px 11px}.tmeta .mono{display:none}.headerpill{display:inline-flex}.brand{gap:6px}}
+@media print{body{background:white}.wrap{width:100%}.top>.flex{height:48px}.nexttop,.area,.signal,.fold,.next{box-shadow:none;background:white;color:#142e28}.next .eyebrow,.next p,.next h2{color:#142e28}.action,.audit,.plus,.bt{display:none}.long{padding:10px;font-size:11pt}.long h2{break-after:avoid}.fold{break-before:page;border:0}.long pre code{white-space:pre-wrap}th,td{font-size:10pt}.tablewrap{overflow:visible}.area,blockquote,tr{break-inside:avoid}table{min-width:0}.areas{display:flex;flex-wrap:wrap}.area{flex:1 1 180px}}
+</style></head>
+<body id="haut">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M4 12.4 9.3 18 20 6"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3.5V21M2 8h20m-16-2.2h.1M9 5.8h.1"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m7 0h7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap flex between"><div class="brand flex"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#123d33"/><path d="m7 12 9-4 8 4 9-4v20l-9 4-8-4-9 4z" fill="#e8f2eb"/><path d="m7 12 9-4v20l-9 4z" fill="#ff9b51"/><path d="m24 12 9-4v20l-9 4z" fill="#63c399"/><path d="m16 8 8 4v20l-8-4z" fill="#fff"/></svg>ivoire-game</div><div class="flex tmeta"><span class="mono">PHASE B</span><span class="sep"></span><span class="date">12 décembre 2026</span><span class="pill headerpill"><svg class="ic mini"><use href="#tick"/></svg>D4 validée</span></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">S0-E01 &nbsp;/&nbsp; Hygiène du dépôt</div><h1>Architecture des crédits</h1><p class="intro">Carte originale : <strong>Jfblanc</strong>. Adaptation : <strong>ivoire-game</strong> sous CC BY-SA 4.0. Le joueur doit pouvoir lire ces mentions sans réseau, depuis la carte et le jeu.</p>
+<div class="phase" aria-label="Avancement de la revue"><span class="phase-item"><span class="pc">A</span> Cadrage vérifié</span><span class="arrow" aria-hidden="true">→</span><span class="phase-item on"><span class="pc">B</span> Architecture</span><span class="arrow" aria-hidden="true">→</span><span class="phase-item off"><span class="pc">C</span> En attente</span><span class="gate">G0 non franchie</span></div></section>
+<section class="next" id="releve">
+<div class="nexttop"><div><div class="eyebrow">Prochaine action &nbsp;·&nbsp; Windows</div><h2>Relever l’état du dépôt</h2><p>Vérifie quels fichiers sont déjà suivis avant tout rangement. Le bloc PowerShell fournit des compteurs sans afficher la liste des fichiers.</p></div><div class="action"><button id="open" class="primary" type="button" aria-expanded="false" aria-controls="audit"><svg class="ic" aria-hidden="true"><use href="#terminal"/></svg><span>Voir le bloc PowerShell</span></button><div class="lightrow"><svg class="ic"><use href="#lock"/></svg>Lecture seule · Aucun envoi</div></div></div>
+<div class="audit" id="audit">
+<h3>Vérifie le chemin, puis copie le bloc entier</h3><p>Le dossier prévu est <code>D:\dev\personal\carte-cote-divoire</code>. Si nécessaire, corrige la deuxième ligne avant de lancer le bloc dans <strong>PowerShell sur ton PC</strong>. Aucune VM, installation ou modification de la stratégie d’exécution n’est nécessaire.</p>
+<div class="term"><div class="termbar flex between"><span class="mono">PowerShell · lecture seule</span><button class="copy" id="copybtn" type="button"><svg class="ic mini" aria-hidden="true"><use href="#copy"/></svg><span>Copier le bloc</span></button></div><textarea id="cmd" aria-label="Relevé PowerShell à copier" readonly spellcheck="false" wrap="off">&amp; {
+    $r = 'D:\dev\personal\carte-cote-divoire'
+    if (-not (Test-Path -LiteralPath "$r\.git")) { 'STOP : verifier la racine du projet.'; return }
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { 'STOP : Git introuvable.'; return }
+    $g = @('--no-optional-locks','-C',$r,'-c','core.quotepath=false','-c','core.fsmonitor=false')
+    $rev = git @g rev-parse --verify HEAD
+    if ($LASTEXITCODE -ne 0) { 'STOP : HEAD non lisible.'; return }
+    $etat = @(git @g status --porcelain=v1 --untracked-files=normal)
+    if ($LASTEXITCODE -ne 0) { 'STOP : statut non lisible.'; return }
+    $tete = @(git @g ls-tree -r --name-only $rev)
+    if ($LASTEXITCODE -ne 0) { 'STOP : revision non lisible.'; return }
+    $index = @(git @g ls-files --cached)
+    if ($LASTEXITCODE -ne 0) { 'STOP : index non lisible.'; return }
+    $filtres = [ordered]@{
+        'SVG-1 avec noms' = '(^|/)Map_of_.*_with_Names_\(FR\)\.svg$'
+        'SVG-2 sans noms' = '(^|/)Map_of_.*_without_Names_\(FR\)\.svg$'
+        'GeoJSON' = '(^|/)regions\.geojson$'
+        'Tous les SVG' = '\.svg$'
+        'ZIP' = '\.zip$'
+        'AI' = '\.ai$'
+        'Registre racine' = '^SOURCES-CARTO\.md$'
+        'Gitignore racine' = '^\.gitignore$'
+        'Entrees sources' = '^sources/'
+    }
+    '--- S0-E01 / B ---'
+    "PowerShell : $($PSVersionTable.PSVersion)"
+    "Revision : $($rev.Substring(0,10))"
+    "Lignes de statut : $($etat.Count)"
+    'Gitignore sur disque : ' + (Test-Path -LiteralPath "$r\.gitignore" -PathType Leaf)
+    'Comptages : HEAD / index'
+    foreach ($cle in $filtres.Keys) {
+        $motif = $filtres[$cle]
+        $a = @($tete -match $motif).Count
+        $b = @($index -match $motif).Count
+        "$cle : $a / $b"
+    }
+    '--- FIN ---'
+}</textarea></div><p id="status" role="status" aria-live="polite">Cette fiche n’exécute aucune commande sur ton poste.</p>
+<p class="how"><strong>À renvoyer dans la conversation :</strong> seulement les lignes de <code>--- S0-E01 / B ---</code> à <code>--- FIN ---</code> et la visibilité du dépôt : public, privé, local uniquement ou inconnue. Si tu vois <code>STOP</code>, renvoie uniquement son libellé. N’envoie ni URL distante, ni contenu de fichier, ni jeton.</p>
+<p class="note"><strong>HEAD / index</strong> compare la dernière révision avec ce qui est préparé pour le prochain commit. Un résultat 0 / 0 n’exclut pas un fichier renommé ou présent dans une ancienne archive. Les requêtes Git et filtres ont été vérifiés sur un exemple Linux ; l’exécution Windows reste à confirmer.</p>
+</div></section>
+<section class="section"><div class="heading flex between"><h2>Trois périmètres à distinguer</h2><span class="pill wait">Architecture proposée</span></div>
+<div class="areas">
+<article class="area private"><div class="flex between"><span class="iconbox"><svg class="ic"><use href="#lock"/></svg></span><span class="number">01 / PRIVÉ</span></div><h3>Travail local</h3><p>Conserver la <strong>copie avec noms</strong> sans la redistribuer. Les fichiers de création et les archives de travail restent hors du lot web.</p></article>
+<article class="area layers"><div class="flex between"><span class="iconbox"><svg class="ic"><use href="#layers"/></svg></span><span class="number">02 / SOURCES</span></div><h3>Registre des sources</h3><p>Deux crédits distincts : <strong>CC BY-SA 4.0</strong> pour la carte adaptée et <strong>CC BY 4.0</strong> pour le GeoJSON des 14 districts.</p></article>
+<article class="area"><div class="flex between"><span class="iconbox"><svg class="ic"><use href="#screen"/></svg></span><span class="number">03 / SITE</span></div><h3>Carte et jeu</h3><p>Un <strong>volet de crédits intégré</strong> à chaque page. Aucun fichier source à charger pour lire les mentions, aucune obligation de quitter la partie.</p></article>
+</div>
+<div class="signal"><svg class="ic" aria-hidden="true"><use href="#info"/></svg><div><strong>Pourquoi ne pas ajouter un bouton à la barre actuelle ?</strong> Sur la copie testée hors connexion, son bord droit atteint 366 px dans une fenêtre de 320 px. L’accès aux crédits doit avoir sa propre place.</div></div>
+</section>
+<section class="section"><div class="heading flex between"><h2>Dossier de revue</h2><span style="color:var(--mid);font-size:14px">3 documents intégrés</span></div>
+<details class="fold" id="architecture"><summary><span class="num">B</span><span class="fcap">Architecture proposée<small>Responsabilités, présentation des crédits et conditions de passage</small></span><span class="plus" aria-hidden="true"></span></summary><div class="long"><h2>S0-E01 · Architecture de la carte et des crédits</h2>
+<p><strong>ivoire-game · 12 décembre 2026 · Phase B ouverte</strong><br />
+<strong>Décision acquise :</strong> D4. <strong>Proposition B :</strong> séparer le travail privé, les sources documentées et les pages distribuées. <strong>Prochaine action :</strong> relever l’état du dépôt en lecture seule (§5).</p>
+<p><a href="#passage">Contrôle de passage A → B</a> · <a href="#registre">Décision D4 et crédits de référence</a></p>
+<h2>1. Ce qui doit rester séparé</h2>
+<p>Le site n’a besoin ni des SVG de travail ni du GeoJSON pour afficher les zones. Les deux pages contiennent déjà les tracés. Un fichier peut cependant être <strong>distribué par Git sans être chargé par le navigateur</strong>. Les deux périmètres doivent être contrôlés séparément.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Périmètre proposé</th>
+<th>Contenu et responsabilité</th>
+<th>Règle de circulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Travail local</strong></td>
+<td>SVG-1 avec noms, fichiers de création <code>.ai</code>, sauvegardes et ZIP de travail. Le mainteneur les préserve.</td>
+<td>Hors de la diffusion. Préférer un espace privé distinct. Pas de suppression ni de déplacement automatique. Vérifier aussi les copies renommées et les anciens lots publiés.</td>
+</tr>
+<tr>
+<td><strong>Sources documentées</strong></td>
+<td><code>SOURCES-CARTO.md</code> porte la décision et les mentions. Le dossier <code>sources/</code> est un emplacement candidat pour SVG-2 sans noms et <code>regions.geojson</code>, après contrôle du dépôt.</td>
+<td>SVG-2 : Jfblanc et adaptation ivoire-game, CC BY-SA 4.0. GeoJSON : World Bank Group et OCHA Côte d’Ivoire via geoBoundaries, CC BY 4.0. Chaque ressource garde son crédit si elle est distribuée.</td>
+</tr>
+<tr>
+<td><strong>Site du joueur</strong></td>
+<td><code>index.html</code>, <code>jeu.html</code>, leurs deux CSS et quatre JS. Tracés et crédits intégrés aux pages.</td>
+<td>Le lot web part de la liste des ressources nécessaires, pas d’une copie intégrale du dépôt. Aucun chargement de <code>sources/</code>, de document Markdown, de ZIP ou de fichier <code>.ai</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conséquence immédiate :</strong> ne pas exécuter telle quelle la fiche S0-E01 d’origine. Son étape 5 déplacerait SVG-1 dans un dossier suivi. Son exemple de création de <code>.gitignore</code> risque d’écraser des règles existantes. Le suivi Git, les contenus déjà partagés et le lot web doivent être examinés avant tout changement. Un nom de dossier n’est pas un contrôle d’accès.</p>
+<h2>2. Comment lire les crédits sans quitter la partie</h2>
+<p><strong>Recommandation B-01, à valider :</strong> un volet « Crédits de la carte » présent dans chaque document HTML, avec le même texte que le §3 du registre. Le rendre lisible sur place, au clavier et au toucher, sans navigation obligatoire ni requête réseau. Le registre est la référence éditoriale, pas une dépendance du navigateur.</p>
+<ul>
+<li><strong>Sur la carte :</strong> réserver une place visible hors du SVG, de la légende et du panneau de région. Ne pas rallonger la barre existante : son bord droit a été mesuré à 366,1 px sur un écran de 320 px, police de repli. Un pied de page ajouté sous l’écran ne suffirait pas non plus : le document masque le débordement.</li>
+<li><strong>Dans le jeu :</strong> rendre l’accès disponible au menu, en partie et au résultat. Le menu et le résultat remplacent le contenu de <code>#screen</code>, qui couvre l’écran. Le volet doit rester accessible indépendamment de cette zone. Ne pas utiliser « Menu » pour consulter les crédits : cette action réinitialise la partie.</li>
+<li><strong>À l’ouverture et à la fermeture :</strong> préserver le choix de zone, le zoom, la question et le score. Le volet ne crée pas de pause et ne réinitialise pas le chronomètre. Un rafraîchissement normal du jeu reste possible. Restituer le focus au déclencheur. Ne pas laisser une touche de fermeture effacer aussi la sélection de carte.</li>
+<li><strong>Sans réseau :</strong> l’auteur, le titre, la signature de l’adaptation, les changements et la licence restent lisibles dans chaque page déjà disponible. Seul le suivi volontaire des liens externes peut nécessiter Internet. Le cache permettant de rouvrir tout le site après une première visite relève de S3.</li>
+</ul>
+<h3>Alternatives examinées</h3>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Appréciation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volet local dans chaque page</strong></td>
+<td>Recommandé : fonctionne aussi en ouvrant les fichiers depuis le disque, sans nouveau service. En contrepartie, comparer les deux textes et leurs liens à la même référence à chaque changement.</td>
+</tr>
+<tr>
+<td>Une page <code>credits.html</code> seule</td>
+<td>Source d’affichage unique, mais impossible à lire si elle n’est pas disponible lors de la coupure réseau. Elle peut compléter les mentions intégrées ultérieurement.</td>
+</tr>
+<tr>
+<td>Charger le registre à la demande</td>
+<td>Écarté pour S0 : dépendance au chargement d’un fichier, fragile lors d’une ouverture directe depuis le disque. Le registre technique n’est pas destiné à être affiché en entier au joueur.</td>
+</tr>
+<tr>
+<td>Ne rien changer</td>
+<td>Insuffisant : ni l’auteur ni la licence graphique ne sont cités dans les copies reçues. La mention RGPH concerne les chiffres, pas le dessin.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le TRD, risque R-06, envisage une page d’attributions. Le volet intégré est une proposition de présentation différente pour satisfaire l’accès hors connexion. <strong>La forme du volet n’a pas été validée par D4.</strong></p>
+<h2>3. Responsabilités, interfaces et limites</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Exigence</th>
+<th>Responsable technique</th>
+<th>Interface à préserver</th>
+<th>Si le contrôle échoue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-01 · Contenu suivi</td>
+<td>Mainteneur du dépôt et responsable de diffusion</td>
+<td>Distinguer le disque, l’index, la révision <code>HEAD</code>, l’historique et le lot web. Examiner le contenu de chaque lot avant partage.</td>
+<td>Si SVG-1, une archive non examinée ou un secret est présent dans le lot, suspendre le partage et instruire l’écart.</td>
+</tr>
+<tr>
+<td>A-02 · Crédits et droits</td>
+<td>Référent du registre et deux vues de crédits</td>
+<td>Registre §3 → mentions identiques dans les pages ; §2 → crédit du fichier GeoJSON si distribué. Pas de lecture du registre à l’exécution.</td>
+<td>Si une mention manque ou diverge, bloquer la diffusion du lot concerné. Les liens de citation ne sont pas des dépendances d’affichage.</td>
+</tr>
+<tr>
+<td>A-03 · Carte</td>
+<td><code>index.html</code>, <code>css/style.css</code>, <code>js/script.js</code></td>
+<td><code>#regions</code> ↔ <code>window.REGIONS</code> ; <code>draw()</code> et <code>#overlay</code> pour les surbrillances. Les crédits ne doivent pas être capturés comme un clic sur une région.</td>
+<td>Si la barre ou le volet masque les commandes, revoir l’emplacement, sans altérer les contours.</td>
+</tr>
+<tr>
+<td>A-03 · Jeu</td>
+<td><code>jeu.html</code>, <code>css/jeu.css</code>, <code>js/jeu.js</code></td>
+<td>Même géométrie que la carte ; <code>mark()</code> et <code>#overlay</code> ; <code>#screen</code> pour menu et résultats. Pas d’appel aux fonctions qui lancent ou quittent une partie pour lire le crédit.</td>
+<td>Si le volet est masqué, le score réinitialisé ou une réponse révélée, la présentation doit être revue.</td>
+</tr>
+<tr>
+<td>A-04 · Réversibilité</td>
+<td>Mainteneur du dépôt</td>
+<td>Relever la révision et les travaux en cours. Séparer organisation, documentation et interface. Identifier chaque changement avant toute annulation.</td>
+<td>Si la référence diffère ou si un retour réintroduit SVG-1 dans un lot diffusé, arrêter et revoir le périmètre ; ne pas écraser le travail local.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Invariants techniques</h3>
+<ul>
+<li><code>js/data.js</code> définit les 33 identifiants. Dans chaque page, <code>#regions</code> porte 34 tracés pour 31 régions et 2 districts autonomes. <code>belier</code> réunit deux tracés ; <code>yamoussoukro</code> reste indépendant. Les marques temporaires de <code>#overlay</code> ne sont pas comptées.</li>
+<li>Le jeu déduit les 14 districts des données déjà présentes. <code>regions.geojson</code> n’est pas un substitut aux 33 zones. <code>js/presidents.js</code> complète seulement la carte. Aucun changement de géométrie, de données, de mode ou de score n’est requis par D4.</li>
+<li>Aucune dépendance supplémentaire à un serveur, un compte, une VM ou une installation. Conserver le budget de première visite de 250 Ko gzip. Les polices distantes préexistantes ne sont pas requises pour lire le crédit. Leur coût sera distingué lors des mesures de S0-E02.</li>
+<li>Le serveur local <code>scripts/serve.mjs</code> prend le dossier du projet pour racine. Il sert aux mesures locales, pas à définir ce qui peut être publié. Ne pas l’assimiler à une sélection de fichiers autorisés.</li>
+</ul>
+<h2>4. Contrôle de cohérence B</h2>
+<p>Les quatre critères A ont un responsable et une limite de vérification. Les contrôles sur copie ne prouvent pas l’état du dépôt Windows. Le choix de fondation du front pour les futurs sprints, D1, reste distinct. Le nom du dépôt et le schéma <code>carte_ci</code> ne changent pas.</p>
+<p><strong>Verdict B → C : en attente.</strong> Confronter d’abord le découpage à l’état local, vérifier la visibilité du dépôt et faire arbitrer la présentation B-01. Si le relevé signale des travaux en cours ou un SVG-1 suivi, les examiner avant de préparer la suite ; ne pas les modifier pour obtenir un résultat « propre ».</p>
+<p>Le périmètre de B est une proposition d’architecture. Aucun volet n’est installé, aucune nouvelle page n’est livrée dans le site et le dépôt réel n’a pas été modifié. <strong>S0-E01 en cours ; G0 non franchie.</strong></p>
+<h2>5. Relevé du dépôt</h2>
+<p>Le <a href="#releve">bloc PowerShell</a> est disponible en tête de cette fiche. La version Markdown contient également le bloc entier.</p>
+<p><strong>À renvoyer :</strong> uniquement le résumé entre les deux marqueurs, plus la visibilité du dépôt : <strong>public</strong>, <strong>privé</strong>, <strong>local uniquement</strong> ou <strong>inconnue</strong>. Pas d’URL distante, de journal complet, de chemin personnel, de contenu de <code>.env</code> ni de jeton. En cas de message <code>STOP</code>, ne pas poursuivre : transmettre le libellé, sans chemin personnel.</p>
+<p><strong>Lecture :</strong> <code>HEAD</code> désigne la révision courante, l’index ce qui est préparé pour le prochain commit. <code>1 / 1</code> pour SVG-1 signale un nom correspondant dans les deux. <code>0 / 0</code> ne prouve pas son absence sous un autre nom, dans une archive ou dans l’historique. Le nombre de lignes de statut n’est pas un nombre exact de fichiers. Ce relevé n’est pas un audit des secrets ni une preuve de visibilité publique.</p>
+</div></details><details class="fold" id="registre"><summary><span class="num">D4</span><span class="fcap">Registre des sources<small>Décision validée, crédits à reprendre et empreintes</small></span><span class="plus" aria-hidden="true"></span></summary><div class="long"><h2>Sources cartographiques · ivoire-game</h2>
+<p><strong>S0-E01 · D4 validée le 12 décembre 2026 par le porteur du projet</strong><br />
+Projet : <strong>ivoire-game</strong> · Dépôt déclaré : <code>carte-cote-divoire</code> · Registre de référence, non intégré au dépôt à ce stade.</p>
+<p><strong>Décision.</strong> La carte adaptée sera diffusée sous <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> avec la signature <strong>« Adaptation cartographique : ivoire-game »</strong>. L’original est de <a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">Jfblanc, sur Wikimedia Commons</a>. Les crédits de la carte doivent être accessibles depuis <code>index.html</code> et <code>jeu.html</code>, y compris sans réseau. Le fichier <code>regions.geojson</code> conserve sa licence distincte <strong>CC BY 4.0</strong>. La copie de travail locale avec noms est conservée <strong>sans redistribution</strong> tant que ses modifications ne sont pas documentées.</p>
+<p>L’accord porte sur ces conditions et non sur une publication immédiate. Les mentions à reprendre figurent aux §2 et §3, les contrôles d’application au §4. Le statut du dépôt réel, les fichiers déjà diffusés et l’affichage des crédits restent à vérifier.</p>
+<h2>1. Inventaire des fichiers de travail</h2>
+<p>Les noms complets suivent la fiche S0-E01. Le porteur du projet a confirmé le nom de la version sans noms, sans en préciser l’extension. Il a communiqué les trois relevés ci-dessous sans transférer ses fichiers de travail. Le vérificateur local n’exporte ni les noms ni les chemins. Aucun déplacement dans <code>sources/</code> n’est présumé.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Nom indiqué dans la fiche</th>
+<th style="text-align:right">Octets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG-1 · Avec noms</td>
+<td><code>Map_of_Côte_d'Ivoire_Regions_and_Departments_with_Names_(FR).svg</code></td>
+<td style="text-align:right">1 251 458</td>
+</tr>
+<tr>
+<td>SVG-2 · Sans noms</td>
+<td><code>Map_of_Côte_d'Ivoire_Regions_and_Departments_without_Names_(FR).svg</code></td>
+<td style="text-align:right">468 160</td>
+</tr>
+<tr>
+<td>GEO · Districts</td>
+<td><code>regions.geojson</code></td>
+<td style="text-align:right">1 851 031</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pour chaque fichier, <strong>date d’acquisition ou de création locale : inconnue — recherche en cours</strong>. La date de contrôle et les dates de publication ne permettent pas de dater les fichiers du poste.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Repère</th>
+<th>Origine, auteur et licence</th>
+<th>Modifications et usage observé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG-1</td>
+<td>Origine déclarée : <a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">carte avec noms</a> de <strong>Jfblanc</strong>, <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</td>
+<td><strong>Travail local uniquement, hors redistribution.</strong> Cet exemplaire diffère de l’original public vérifié. Documenter ses transformations et réexaminer la décision avant toute diffusion. L’usage d’Illustrator n’a été confirmé que pour SVG-2.</td>
+</tr>
+<tr>
+<td>SVG-2</td>
+<td>Adaptation déclarée du fond de <a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">Jfblanc</a> par le porteur du projet. Original : <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Adaptation : <strong>ivoire-game · CC BY-SA 4.0</strong>, décision D4 validée.</td>
+<td>Version sans noms réalisée dans Adobe Illustrator. Le relevé local retrouve les 34 signatures utilisées dans <code>index.html</code> et <code>jeu.html</code>.</td>
+</tr>
+<tr>
+<td>GEO</td>
+<td><a target="_blank" rel="noreferrer noopener" href="https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1-metaData.json">geoBoundaries, gbOpen CIV ADM1</a> · World Bank Group et OCHA Côte d’Ivoire · <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</td>
+<td>Nom local différent ; même contenu que la version identifiée au §2. Aucun chargement par le front examiné.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SHA-256 rapportés par le contrôle local</strong></p>
+<pre><code class="language-text">SVG-1  1d5c7c6a674449ee48ba874c20442497eb422278af4556e5f4e7e01e09312b18
+SVG-2  f588140660fe833d92feb06e3001109dfc66d8399fd219d4134026496d416082
+GEO    70c70589b509e477355f1ba81f73d6338d97549620c8e5b8a898483781ec88be
+</code></pre>
+<p>Aucun des mots-clés recherchés par <code>Controle-sources-carte.html</code> n’a été signalé dans ces trois fichiers. Ce résultat n’exclut ni l’existence d’autres métadonnées ni celle de droits.</p>
+<h2>2. GeoJSON · Correspondance exacte avec une édition publique</h2>
+<p>Le fichier public <code>geoBoundaries-CIV-ADM1.geojson</code> a été téléchargé et contrôlé indépendamment. Ses <strong>1 851 031 octets</strong> et son <strong>SHA-256</strong> concordent avec le relevé GEO et avec les champs <code>size</code> et <code>oid sha256</code> du pointeur Git LFS. C’est le contenu public qui a été haché, pas le petit fichier pointeur. Cela identifie le contenu sans prouver où le fichier local a été téléchargé.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Valeur vérifiée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produit et couche</td>
+<td><a target="_blank" rel="noreferrer noopener" href="https://www.geoboundaries.org/">geoBoundaries</a> · gbOpen · CIV · ADM1 · <code>CIV-ADM1-83157122</code></td>
+</tr>
+<tr>
+<td>Territoire et millésime</td>
+<td>Districts de Côte d’Ivoire, <strong>2016</strong></td>
+</tr>
+<tr>
+<td>Structure</td>
+<td><code>FeatureCollection</code> de 14 entités <code>Polygon</code> ; 14 identifiants <code>shapeID</code> distincts dans le fichier public</td>
+</tr>
+<tr>
+<td>Sources indiquées</td>
+<td>World Bank Group, OCHA Côte d’Ivoire</td>
+</tr>
+<tr>
+<td>Licence de cette couche</td>
+<td><a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 International</a></td>
+</tr>
+<tr>
+<td>Construction de l’édition</td>
+<td>12/12/2023, à distinguer du millésime des limites</td>
+</tr>
+<tr>
+<td>Révision vérifiée</td>
+<td><code>9469f09592ced973a3448cf66b6100b741b64c0d</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pièces à la même révision :</strong> <a target="_blank" rel="noreferrer noopener" href="https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1.geojson">GeoJSON complet</a> · <a target="_blank" rel="noreferrer noopener" href="https://raw.githubusercontent.com/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1.geojson">pointeur Git LFS</a> · <a target="_blank" rel="noreferrer noopener" href="https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1-metaData.json">métadonnées</a> · <a target="_blank" rel="noreferrer noopener" href="https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/CITATION-AND-USE-geoBoundaries.txt">consignes d’attribution</a>.</p>
+<p><strong>Pourquoi conserver la révision ?</strong> Le téléchargement complet indiqué par l’<a target="_blank" rel="noreferrer noopener" href="https://www.geoboundaries.org/api/current/gbOpen/CIV/ADM1/">API courante</a> lors du contrôle portait le même identifiant, mais mesurait 1 851 151 octets et avait une autre empreinte. Le nombre de districts et l’identifiant ne suffisent donc pas à retrouver le même fichier.</p>
+<h3>Crédit à joindre au GeoJSON s’il est distribué, y compris avec le dépôt</h3>
+<blockquote>
+<p>Limites des 14 districts de Côte d’Ivoire (2016) — World Bank Group et OCHA Côte d’Ivoire, via <a target="_blank" rel="noreferrer noopener" href="https://www.geoboundaries.org/">geoBoundaries</a>, gbOpen <a target="_blank" rel="noreferrer noopener" href="https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/CIV/ADM1/geoBoundaries-CIV-ADM1.geojson">CIV-ADM1-83157122</a>. <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Fichier conservé sous le nom <code>regions.geojson</code> ; contenu inchangé par rapport à cette version.</p>
+</blockquote>
+<p>Ce crédit vise <strong>uniquement le GeoJSON</strong> des 14 districts. Il ne décrit pas le dessin des 33 zones jouables. Si le contenu du fichier distribué change, décrire les modifications et actualiser son empreinte au lieu d’indiquer « contenu inchangé ».</p>
+<h2>3. SVG · De l’original public aux pages du projet</h2>
+<h3>Adresse déclarée pour la première carte</h3>
+<p>Le porteur du projet a indiqué <a target="_blank" rel="noreferrer noopener" href="https://upload.wikimedia.org/wikipedia/commons/8/83/Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg?utm_source=fr.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original">cette adresse de téléchargement</a> comme source de la carte avec noms. Elle correspond au lien « Fichier d’origine » de la <a target="_blank" rel="noreferrer noopener" href="https://fr.wikipedia.org/wiki/Fichier:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">fiche française</a>, et non à une vignette PNG.</p>
+<p>La <a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">notice Wikimedia Commons</a> et sa <a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/w/index.php?title=File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg&amp;oldid=1243904706">révision consultée</a> identifient <em>Map of Côte d'Ivoire Regions and Departments with Names (FR).svg</em> comme une œuvre personnelle de <strong>Jfblanc</strong> datée du <strong>19/05/2021</strong>, sous <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Le fichier obtenu lors de ce contrôle correspond à l’édition du <strong>22/08/2024</strong>. La version que le porteur avait récupérée à l’époque n’est pas datée.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Preuve</th>
+<th style="text-align:right">Octets</th>
+<th>SHA-256, début et fin</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse exacte fournie · HTTP 200 · <code>image/svg+xml</code></td>
+<td style="text-align:right">2 151 821</td>
+<td><code>f15f14a1321c…fc8539ab</code></td>
+<td>Identique au <a target="_blank" rel="noreferrer noopener" href="https://upload.wikimedia.org/wikipedia/commons/8/83/Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">SVG sans paramètres</a> contrôlé auparavant.</td>
+</tr>
+<tr>
+<td>SVG-1 · Relevé local avec noms</td>
+<td style="text-align:right">1 251 458</td>
+<td><code>1d5c7c6a6744…09312b18</code></td>
+<td>Différent du fichier public servi lors de la vérification.</td>
+</tr>
+<tr>
+<td>SVG-2 · Relevé local sans noms</td>
+<td style="text-align:right">468 160</td>
+<td><code>f588140660fe…6d416082</code></td>
+<td>Différent du fichier public ; contient les signatures des 34 tracés des pages.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les empreintes complètes figurent au §1 et en annexe. Le SHA-1 public <code>ccc5a0b521b62591f4bdfc594895d15bc67490ad</code> concorde aussi avec la notice Commons. Le nom de l’auteur et la licence sont fournis <strong>sur la notice</strong> ; le contrôle des mots-clés dans le fichier seul ne suffit pas à les retrouver.</p>
+<p><strong>Interprétation pour SVG-1.</strong> La différence de 900 363 octets avec le fichier public n’invalide pas l’origine déclarée. Elle interdit en revanche de décrire la copie locale comme identique à cet original. L’utilisation d’Illustrator pour la version sans noms ne prouve pas que la version avec noms a été réenregistrée dans ce logiciel.</p>
+<p><strong>Pièce de contrôle distincte :</strong> <code>Preuve-D4-Wikimedia-2024-08-22.zip</code>. Cette archive conserve le SVG public sans changement de contenu, sa notice d’attribution, le relevé de téléchargement et les empreintes. La garder hors du dépôt et ne pas écraser les fichiers locaux avec son contenu. Les liens et empreintes de ce registre restent utilisables sans l’archive.</p>
+<h3>Production de la version sans noms · SVG-2</h3>
+<p><strong>Déclaration du porteur du projet.</strong> Il a utilisé Adobe Illustrator pour obtenir <code>Map_of_Côte_d'Ivoire_Regions_and_Departments_without_Names_(FR)</code>, la variante sans noms de la carte indiquée précédemment. L’adaptation est donc documentée comme un travail du porteur du projet sur le fond de Jfblanc, et non comme un second téléchargement à retrouver. Illustrator est l’outil, pas l’auteur de la carte.</p>
+<p>La déclaration établit le résultat recherché : une version sans noms. Elle ne précise pas si les textes ont été supprimés ou masqués, si d’autres calques ont été modifiés, ni quel exemplaire exact a été ouvert. On ne suppose pas que le fichier <code>.ai</code> cité dans la fiche d’étape est nécessairement l’intermédiaire de cet export. Ces détails techniques ne sont pas requis pour créditer l’original.</p>
+<h3>Différences observées entre l’original et les pages</h3>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Élément examiné</th>
+<th>Constat vérifié sur la copie disponible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG public du 22/08/2024</td>
+<td>Calque régional <code>g3554</code> avec 34 tracés ; calque distinct <code>g28568</code> pour les départements et groupes de noms de départements et de régions.</td>
+</tr>
+<tr>
+<td><code>index.html</code> · <code>#map</code></td>
+<td>34 tracés, 33 groupes de zones, 33 éléments <code>&lt;text&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>jeu.html</code> · <code>#map</code></td>
+<td>Mêmes 34 tracés et mêmes 33 groupes, aucun élément <code>&lt;text&gt;</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les 33 groupes correspondent aux 31 régions et aux 2 districts autonomes de <code>js/data.js</code>. Les deux parties du Bélier relèvent de <code>belier</code> ; <code>yamoussoukro</code> reste distinct. Les pages ne contiennent pas de calque séparé de limites départementales. Ce constat sur les pages ne permet pas de déterminer à quelle étape ce calque a été écarté.</p>
+<p>Les deux HTML, deux CSS et quatre JS examinés ne chargent aucun des trois fichiers de travail. La carte et les trois modes ont pu démarrer sans eux. <strong>Les tracés intégrés aux pages restent à créditer même si les fichiers de travail ne sont pas diffusés.</strong> Aucune mention explicite de Jfblanc, de Wikimedia ou de CC BY-SA n’a été repérée dans les HTML reçus.</p>
+<h3>Comparaison des instructions de dessin</h3>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Objet contrôlé</th>
+<th style="text-align:right">Signatures des pages retrouvées</th>
+<th style="text-align:right">Signatures du calque public <code>g3554</code> retrouvées</th>
+<th>Nature de la preuve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG-1 · Avec noms</td>
+<td style="text-align:right">0/34</td>
+<td style="text-align:right">0/34</td>
+<td>Relevé local transmis</td>
+</tr>
+<tr>
+<td>SVG-2 · Sans noms</td>
+<td style="text-align:right"><strong>34/34</strong></td>
+<td style="text-align:right">0/34</td>
+<td>Relevé local transmis</td>
+</tr>
+<tr>
+<td>Tracés intégrés à chaque page</td>
+<td style="text-align:right">34/34</td>
+<td style="text-align:right">0/34</td>
+<td>Recalcul sur les HTML reçus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Une signature représente les commandes et les nombres d’un attribut <code>d</code> après normalisation des séparateurs et de l’écriture des nombres. <strong>34/34</strong> signale la présence des 34 signatures de référence ; ce n’est pas une identité des fichiers entiers, une chronologie de copie ni un décompte de tous les éléments du SVG local. Un export peut réécrire les coordonnées ou les commandes sans modifier visiblement les contours. <strong>0/34</strong> est donc compatible avec une adaptation graphique ; il n’identifie ni le logiciel ni sa configuration.</p>
+<h3>Ce que les formes permettent de conclure</h3>
+<p>Les 34 signatures du calque <code>g3554</code> de l’adresse fournie correspondent exactement à celles de la référence publique du vérificateur. L’<a target="_blank" rel="noreferrer noopener" href="https://upload.wikimedia.org/wikipedia/commons/archive/8/83/20240822164235%21Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">édition du 19/05/2021 à 08:28 UTC</a> (2 151 727 octets) a aussi été contrôlée. Ses 34 attributs <code>d</code> régionaux sont identiques à ceux de l’édition du 22/08/2024 : ils ne permettent pas de distinguer ces deux éditions. Ni SVG-1 ni SVG-2 n’a l’empreinte complète de l’une d’elles. La version du 19/05/2021 à 08:05 UTC n’a pas été hachée.</p>
+<p><strong>Comparaison géométrique indépendante : pages reçues contre calque public de 2024.</strong> Après application de la transformation du calque puis d’une seule translation commune, les 34 contours s’apparient un à un. À 256 positions par contour, soit 8 704 paires de points, l’écart moyen est de 0,0162 et le maximum observé de 0,08253 unité SVG. Il s’agit d’écarts sur un échantillon, pas d’une précision géographique en mètres. Cette forte proximité ne démontre ni le sens de la copie, ni les intermédiaires, ni les droits sur leurs contributions.</p>
+<h3>Crédits cartographiques</h3>
+<p><strong>Pour l’original public non modifié</strong> (et non pour la copie locale SVG-1 dont le contenu diffère) :</p>
+<blockquote>
+<p>Jfblanc, <em><a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">Map of Côte d'Ivoire Regions and Departments with Names (FR).svg</a></em>, Wikimedia Commons, <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Version du 22 août 2024.</p>
+</blockquote>
+<p><strong>Crédit validé pour les tracés des deux pages · texte de référence :</strong></p>
+<blockquote>
+<p>Carte originale : Jfblanc, <em><a target="_blank" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Map_of_C%C3%B4te_d%27Ivoire_Regions_and_Departments_with_Names_%28FR%29.svg">Map of Côte d'Ivoire Regions and Departments with Names (FR).svg</a></em>, Wikimedia Commons, <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.<br />
+Adaptation cartographique : <strong>ivoire-game</strong>. Version sans noms réalisée dans Adobe Illustrator. Les 34 contours régionaux forment 33 zones interactives, avec les noms sur la carte et sans les noms dans le jeu. Adaptation sous <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</blockquote>
+<p>Le porteur a retenu <strong>ivoire-game</strong> comme signature publique de l’adaptation. Ce choix ne renomme pas le dépôt et ne définit pas la licence de l’ensemble du code. Si le SVG sans noms est diffusé seul, conserver l’attribution, les liens et la mention de la transformation, sans la phrase décrivant les zones interactives des pages.</p>
+<p>La <a target="_blank" rel="noreferrer noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">licence de l’original</a> impose, lors du partage, de créditer l’auteur, de fournir les références et le lien de licence, de signaler les modifications et de conserver les mentions applicables. En cas de partage de l’adaptation, respecter le partage dans les mêmes conditions, sous la même licence ou une licence compatible, sans restriction supplémentaire ni suggestion d’approbation par l’auteur. Compléter le crédit si d’autres fonds ou contributions sont intervenus.</p>
+<h2>4. Décision D4 validée · application à contrôler</h2>
+<p><strong>Accord explicite du porteur du projet, le 12/12/2026.</strong> La décision répond au risque R-06 du TRD. Elle distingue les données géographiques, le fond de carte, ses adaptations et les fichiers de travail. Elle remplace, pour le traitement de SVG-1, la proposition initiale de ranger systématiquement les trois fichiers dans un même dossier suivi.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Règle validée</th>
+<th>Preuve d’application à obtenir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVG-2 et tracés présents dans les HTML</td>
+<td>Adaptation cartographique : <strong>ivoire-game</strong> · <strong>CC BY-SA 4.0</strong> ; attribution de l’œuvre de Jfblanc, lien, licence et indication des modifications.</td>
+<td>Contrôler le texte et les liens du §3 sur les deux pages et avec toute copie du SVG diffusée.</td>
+</tr>
+<tr>
+<td>Accès aux crédits</td>
+<td>Crédits lisibles depuis la carte <strong>et</strong> le jeu sans dépendre du réseau.</td>
+<td>Sur les ressources déjà disponibles localement, couper le réseau puis ouvrir et lire les crédits depuis chaque page. Suivre un lien externe reste facultatif et peut nécessiter Internet.</td>
+</tr>
+<tr>
+<td>GEO</td>
+<td>Conserver <code>regions.geojson</code> sous <strong>CC BY 4.0</strong>, indépendamment de la carte.</td>
+<td>Vérifier son identité et le crédit du §2 partout où il est distribué ; ne pas le présenter comme la source des tracés du jeu.</td>
+</tr>
+<tr>
+<td>SVG-1 local avec noms</td>
+<td>Préserver la copie de travail. <strong>Ne pas la redistribuer</strong> tant que ses transformations ne sont pas documentées.</td>
+<td>Contrôler le suivi Git, le contenu effectivement livré, les copies et les archives. Ne pas écraser ni supprimer le fichier du poste. Examiner à part les versions qui auraient déjà été publiées.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Séparation des statuts.</strong> D4 est tranchée. L’application n’a pas été vérifiée sur le poste. Un fichier ignoré peut rester suivi ou se trouver dans une archive ; un retrait futur du suivi n’efface pas l’historique. Si une copie non autorisée est repérée dans le périmètre de diffusion, suspendre la nouvelle diffusion et instruire le cas avec le porteur. Aucune réécriture d’historique n’est autorisée par D4.</p>
+<p><strong>Réexamen.</strong> En cas de nouvelle source, de nouvel apport graphique, d’écart d’empreinte inexpliqué ou de demande de diffusion de SVG-1, conserver les pièces précédentes, documenter l’écart et soumettre une décision complémentaire avant le nouvel usage. L’accord D4 ne vaut ni validation technique de S0-E01, ni franchissement de G0.</p>
+<h2>Annexe · Empreintes de contrôle recalculées</h2>
+<p>Références initiales, avant application de D4. SHA-256 sur les octets des fichiers publics et des copies reçues. Une modification future des HTML changera leur empreinte complète ; contrôler séparément les tracés et consigner la nouvelle version. Les heures des SVG publics sont en UTC. La ligne « SVG 2024 » vaut pour le lien fourni et pour le lien sans paramètres au moment du contrôle. Les lignes <code>#map</code> couvrent le bloc de <code>&lt;svg id=&quot;map&quot;</code> à <code>&lt;/svg&gt;</code> inclus. La dernière ligne porte seulement sur les paires <code>[data-id, [attributs d]]</code> de <code>#regions</code>, dans l’ordre du document, sérialisées par <code>JSON.stringify</code> en UTF-8 sans indentation.</p>
+<pre><code class="language-text">GeoJSON public   70c70589b509e477355f1ba81f73d6338d97549620c8e5b8a898483781ec88be
+Métadonnées      32ebd4b46d2ce76c8bae6380625e18c5a4903c4b4932fcc24b05e670b524edf3
+Consignes        f6ea7572bea6036c4cdcacf8c0ca7bf09098d4e600d19546d7432533e9a290d5
+SVG 2024 16:42   f15f14a1321cabbb7aa000c79bad18bf508d331daa1b07147c014702fc8539ab
+SVG 2021 08:28   65adc268b40481e31daef74a736e65b15384ec88799b34f7fe575959dfc3e0fc
+index.html       048da4803ffa5cb1e84eabe3a2a73b594a756b0b7c2fc59a569947c455959e92
+jeu.html         f3e3d82c3f60f741319b171e7337daa3a7173545a51de1469d1aaf18d788000c
+index.html #map  f48552ef3d6d89309ad9c848d9a30171282a9f99f3b97e73f5fc6c989e2ab083
+jeu.html #map    e6162a59498d585878afff60047ca6c0342a0567e01537e310cf2570183bd6be
+Paires communes  3782e25b446aada81f6ef841645d3c049ecaeb6d8ca3247a0a04f22999049fb1
+</code></pre>
+</div></details><details class="fold" id="passage"><summary><span class="num">A</span><span class="fcap">Contrôle de cohérence<small>Exigences, arbitrage et vérification des copies</small></span><span class="plus" aria-hidden="true"></span></summary><div class="long"><h2>S0-E01 · Revue de passage A → B</h2>
+<p><strong>ivoire-game · 12 décembre 2026 · Hygiène du dépôt et provenance des cartes</strong><br />
+<strong>Verdict de cadrage : cohérent pour ouvrir B.</strong> La décision D4 est validée. Les conditions de fin d’étape sont définies ; leur réalisation sur le poste n’est pas attestée.</p>
+<p>Cette note actualise le verdict « en attente » de <code>Revue-S0-2026-12-12/S0-E01-A.md</code>. La revue initiale, son archive et le complément cartographique restent des constats historiques, inchangés. Le <a href="#registre">registre cartographique</a> fait foi pour D4.</p>
+<h2>1. Arbitrage et périmètre</h2>
+<p><strong>D4 · Validée par le porteur du projet.</strong> Accord : « je valide la proposition D4 on peut progresser ». L’accord porte sur la proposition formulée après l’identification de la carte de Jfblanc et la déclaration de réalisation de la variante sans noms dans Adobe Illustrator.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Décision effective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variante sans noms et dessin intégré dans les deux pages</td>
+<td>Créditer Jfblanc et les modifications. Signature « Adaptation cartographique : ivoire-game ». Appliquer CC BY-SA 4.0 à la carte adaptée, sans attribuer automatiquement cette licence au code.</td>
+</tr>
+<tr>
+<td><code>regions.geojson</code></td>
+<td>Conserver séparément les limites des 14 districts sous CC BY 4.0, avec leur crédit propre en cas de diffusion.</td>
+</tr>
+<tr>
+<td>Accès aux crédits</td>
+<td>Pouvoir les lire depuis la carte et depuis le jeu sans réseau. L’ouverture des références en ligne est facultative.</td>
+</tr>
+<tr>
+<td>Exemplaire <strong>local</strong> avec noms (SVG-1)</td>
+<td>Conserver le fichier de travail, sans le redistribuer tant que ses transformations ne sont pas documentées. Ce fichier diffère de l’original Wikimedia vérifié.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le périmètre reste limité à S0-E01 : traçabilité, règles de diffusion, hygiène du dépôt et non-régression. Aucun changement de données, de mode de jeu, de pile technique ou de nom du dépôt <code>carte-cote-divoire</code>. D1 reste ouverte. Aucune opération Git, installation, intervention sur le lab ou publication n’est autorisée par cet accord.</p>
+<h2>2. Contrôle des exigences</h2>
+<p>On vérifie ici que chaque besoin a un résultat observable et ne contredit pas D4. Les preuves de réalisation sont attendues sur la future version du dépôt, pas sur une maquette ni sur les seules copies reçues.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Exigence</th>
+<th>Besoin et résultat mesurable</th>
+<th>Preuve disponible et écart restant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A-01 · Mainteneur</strong></td>
+<td>Préserver les travaux en cours et les exclusions existantes. Aucun secret, ZIP de travail, <code>.ai</code> ou SVG-1 dans la livraison. Plus de ZIP de travail ni <code>.ai</code> dans l’index final ; état Git final propre.</td>
+<td>L’inventaire Windows, les fichiers suivis, les archives, leur visibilité et l’état initial sont inconnus. Toute redistribution de SVG-1 est exclue même s’il a été renommé.</td>
+</tr>
+<tr>
+<td><strong>A-02 · Responsable de publication</strong></td>
+<td>Pour chaque ressource : origine, droits, usage et décision de diffusion. Les deux pages rendent lisibles l’auteur, la source, les modifications et la licence sans accès réseau.</td>
+<td>Sources et empreintes documentées ; choix D4 établi. Les HTML reçus ne comportent pas les crédits de Jfblanc. Leur ajout, le contrôle des copies diffusées et l’examen d’une éventuelle publication antérieure restent à faire.</td>
+</tr>
+<tr>
+<td><strong>A-03 · Joueur et visiteur</strong></td>
+<td>Sans serveur ni compte : lire les crédits sans quitter une partie, explorer les 33 zones, sélectionner les deux parties du Bélier comme une seule entité et Yamoussoukro séparément. Préserver les trois modes du jeu.</td>
+<td>Le comportement de départ est vérifiable sur copie. Il ne garantit pas le comportement après modification. La lecture hors ligne est exigée dès que la page est disponible ; le téléchargement du site entier hors ligne relève de S3.</td>
+</tr>
+<tr>
+<td><strong>A-04 · Mainteneur</strong></td>
+<td>Partir d’une référence connue, isoler les changements, conserver les fichiers locaux et définir une annulation qui ne republie pas SVG-1.</td>
+<td>Empreintes des copies disponibles ; version locale et travaux en cours à relever. Aucun fichier du dépôt réel n’a été modifié.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Contradictions levées pour le cadrage</h3>
+<ol>
+<li><strong>« Inconnue » n’est pas une permission.</strong> La fiche S0-E01 accepte une lacune signalée ; la feuille de route exige une décision. D4 tranche l’usage de chaque ressource sans inventer une date de téléchargement ni l’historique de SVG-1.</li>
+<li><strong>Ne pas appliquer le déplacement global de la fiche initiale.</strong> Mettre SVG-1 dans un répertoire versionné et redistribuable contredirait D4. Une règle d’exclusion ne corrige pas le suivi antérieur. Un retrait des versions futures n’efface pas les anciennes.</li>
+<li><strong>Distinguer un lien et une dépendance.</strong> La notice Commons à citer se termine par <code>.svg</code>. Après ajout du crédit, compter les occurrences de <code>.svg</code> donnerait un faux positif. L’exigence est l’absence de chargement nécessaire de fichiers cartographiques externes, pas l’absence d’un lien d’attribution activable par le lecteur.</li>
+<li><strong>Préserver le point de comparaison.</strong> S0-E02 exige des mesures avant transformation fonctionnelle. Conserver l’état initial identifiable avant toute retouche du front ; distinguer la référence initiale de la version avec crédits. Les mesures formelles restent dans S0-E02.</li>
+</ol>
+<h2>3. Relecture des preuves sur copie</h2>
+<ul>
+<li><strong>Intégrité :</strong> 20/20 fichiers initiaux conformes au manifeste. Les deux HTML et les deux CSS concordent avec le complément ; <code>jeu.css</code> était déjà compté dans les 20 fichiers, soit 23 pièces distinctes au total.</li>
+<li><strong>Tracés :</strong> pour chaque page, 33 identifiants conformes à <code>js/data.js</code>, 34 tracés dans <code>#regions</code>, mêmes paires identifiant/tracés. Seul <code>belier</code> a deux tracés. L’empreinte commune figure dans l’annexe du registre. Les trois relevés du poste restent des relevés transmis, pas des fichiers lus à distance.</li>
+<li><strong>Parcours rejoués :</strong> Chromium 153.0.8010.12, copies locales des huit fichiers du front, sans les trois ressources de travail, réseau coupé. À 1 200 × 900, clic sur chacun des deux morceaux du Bélier puis sur Yamoussoukro, bascule densité/population/base et première réponse correcte à 2 points dans chacun des trois modes. Aucune exception JavaScript sur ces parcours par souris/clavier ; police distante bloquée. Il ne s’agit ni d’une partie complète ni d’un test des futurs crédits.</li>
+<li><strong>Contrainte observée :</strong> dans cet environnement, police de repli, le bord droit de la barre de la carte est à environ 366 px pour des fenêtres de 320 et 360 px. Ne pas supposer de la place à droite de cette barre.</li>
+<li><strong>Invariants de référence :</strong> 8/8 sur copie sous Linux, Node v20.20.2. Ce contrôle ne vaut ni recette du dépôt Windows, ni essai négatif sous Node 22, ni mesure de S0-E02.</li>
+</ul>
+<h2>4. Journal de passage</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tableau, défilement horizontal si nécessaire"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Événement</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/12/2026</td>
+<td>Revue initiale A, puis complément sur les deux pages</td>
+<td>Attente de la provenance et du traitement des ressources non justifiées.</td>
+</tr>
+<tr>
+<td>12/12/2026</td>
+<td>Déclaration relative à Illustrator, identification du GeoJSON et accord D4</td>
+<td>Arbitrage de provenance et de diffusion consigné dans <code>SOURCES-CARTO.md</code>.</td>
+</tr>
+<tr>
+<td>12/12/2026</td>
+<td>Relecture des critères A-01 à A-04 et des copies</td>
+<td><strong>A → B cohérent</strong> pour préparer l’architecture de S0-E01. Contrôle du dépôt et réalisation non attestés.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limite du passage.</strong> La validation explicite concerne D4. Le verdict A → B est un contrôle de cohérence du cadrage, pas une validation anticipée de l’architecture ou de la livraison. Si un fichier supplémentaire, un autre auteur ou une contrainte nouvelle change le périmètre, revenir à A pour le point concerné.</p>
+<p><strong>S0-E01 reste en cours. G0 non franchie.</strong> Restent notamment la preuve de l’hygiène et des crédits, le journal et le retour arrière, la référence de poids et temps de S0-E02 et les invariants sur le poste cible de S0-E03. Aucune VM n’est nécessaire pour cette étape.</p>
+</div></details>
+</section>
+<footer><div class="flex between"><span>Revue sur copies · Aucun changement dans le dépôt réel · G0 non franchie</span><a href="#haut" class="bt">Haut de page ↑</a></div></footer>
+</main>
+<script>
+'use strict';
+const id=s=>document.getElementById(s),btn=id('open'),box=id('audit'),cmd=id('cmd'),out=id('status');
+function panel(open){box.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.querySelector('span').textContent=open?'Masquer le bloc':'Voir le bloc PowerShell';if(open)id('releve').scrollIntoView({block:'start'})}
+panel(false);btn.addEventListener('click',()=>panel(box.hidden));
+id('copybtn').addEventListener('click',async()=>{
+let ok=false;const t=cmd.value;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+if(!ok){cmd.focus({preventScroll:true});cmd.select();cmd.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')===true}catch(e){}}
+out.textContent=ok?'Bloc copié. Colle-le dans PowerShell après avoir vérifié le chemin.':'Texte sélectionné. Utilise Ctrl+C ou la commande Copier de ton appareil.';id('copybtn').querySelector('span').textContent=ok?'Copié !':'Sélectionner le bloc';
+});
+function reveal(x){if(x==='#releve'){panel(true);return}const el=id(x.slice(1));if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'start'});el.querySelector('summary').focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)reveal(a.getAttribute('href'))});window.addEventListener('hashchange',()=>reveal(location.hash));reveal(location.hash);
+let prev=[];window.addEventListener('beforeprint',()=>{prev=[...document.querySelectorAll('details:not([open])')];prev.forEach(d=>d.open=true)});window.addEventListener('afterprint',()=>prev.forEach(d=>d.open=false));
+</script></body></html>

@@ -1,0 +1,60 @@
+ivoire-game   |   Revue de l'existant   |   12/12/2026
+Périmètre : copie des pièces jointes, avec leurs chemins relatifs reconstitués.
+Environnement : linux x64 / Node v20.20.2, distinct du poste et du lab.
+Commande : node --test   (depuis dossier/)
+Code de sortie : 0
+Fichiers lus par la suite : tests/data.invariants.test.mjs, js/data.js, js/presidents.js.
+Empreintes : originaux.sha256, relatives à la racine de l'archive extraite.
+Limite : aucun essai dans le navigateur, sous Node 22 ou avec une donnée altérée.
+Il s'agit d'un constat de reprise ; il ne clôt pas S0-E03.
+
+TAP version 13
+# Subtest: 33 entités : 31 régions + 2 districts autonomes
+ok 1 - 33 entités : 31 régions + 2 districts autonomes
+  ---
+  duration_ms: 1.583063
+  ...
+# Subtest: les clés sont les identifiants et sont uniques
+ok 2 - les clés sont les identifiants et sont uniques
+  ---
+  duration_ms: 0.332311
+  ...
+# Subtest: RGPH 2021 : total national contrôlé (29 389 150 hab., 321 653 km²)
+ok 3 - RGPH 2021 : total national contrôlé (29 389 150 hab., 321 653 km²)
+  ---
+  duration_ms: 0.173275
+  ...
+# Subtest: densité = population ÷ superficie (arrondie à 0,1)
+ok 4 - densité = population ÷ superficie (arrondie à 0,1)
+  ---
+  duration_ms: 0.182951
+  ...
+# Subtest: 12 districts de régions + les 2 districts autonomes = 14 districts
+ok 5 - 12 districts de régions + les 2 districts autonomes = 14 districts
+  ---
+  duration_ms: 0.174078
+  ...
+# Subtest: chaque région compte au moins un département ; aucun département en double
+ok 6 - chaque région compte au moins un département ; aucun département en double
+  ---
+  duration_ms: 0.381271
+  ...
+# Subtest: présidents : mêmes clés que les entités, statuts valides
+ok 7 - présidents : mêmes clés que les entités, statuts valides
+  ---
+  duration_ms: 0.422408
+  ...
+# Subtest: 19 présidents recoupés, 14 non vérifiés (état au 02/12/2026)
+ok 8 - 19 présidents recoupés, 14 non vérifiés (état au 02/12/2026)
+  ---
+  duration_ms: 0.204374
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.066952
